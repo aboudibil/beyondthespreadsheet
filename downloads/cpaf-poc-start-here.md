@@ -4,6 +4,16 @@ Four steps. About 15 minutes to start; the AI then writes a first draft. Allow 8
 
 ---
 
+## Five things that make a good result
+
+We tested this kit several times on the same policy. The good drafts (about 35 pages, 15 or more figures, 9 or more checked references) had all five of these; the thin ones (10 to 13 pages) missed at least one.
+
+1. **A capable AI with web search and a reasoning mode.** Weaker assistants missed files and mislabelled sources.
+2. **A full policy paragraph (5–8 sentences).** Say what the policy aims to do, what has been tried and how well it worked, which bodies deliver it, and what the public debate is about. A one-line policy gave a 10-page draft.
+3. **A clean new chat.** Turn off memory and custom instructions, so nothing from earlier chats mixes in.
+4. **One request, sent unchanged.** Upload the four files with the message below and let the AI work (it can take several minutes). Do not add extra instructions or ask for several versions at once.
+5. **The file in a second message.** Ask for the Word file only after the full draft is in the chat.
+
 ## Step 1 — Open a new chat with a capable AI assistant
 
 It must **search the web** and **read uploaded PDFs**. A **reasoning or extended-thinking mode** helps a lot. If it can **create Word files**, you will also get your draft as a document.
