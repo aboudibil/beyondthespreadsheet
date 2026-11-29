@@ -4,13 +4,21 @@ Use this prompt to produce a **CPAF proof of concept (PoC)** for one public poli
 
 The AI proposes; **you decide**. The AI stops after every step and waits for your corrections before it continues.
 
+> **Choose a capable AI assistant.** The quality of the draft depends heavily on the tool.
+> - **Required:** it can **search the web**. Without search, references come from memory and are often wrong.
+> - **Required:** it can **read all the uploaded PDFs** (about 40 pages in total). Check this first: see step 0.
+> - **Strongly recommended:** a **reasoning or extended-thinking mode** for long tasks.
+> - **Useful:** it can **create files** (Word or PDF). If it cannot, you receive the text and paste it into a document yourself.
+>
+> The kit was tested in November 2026 with assistants of different strength. The strongest produced a credible first draft in one pass; a weaker one missed an uploaded file, needed further instructions and mislabelled sources. Expect to do more of steps 5–8 yourself with a weaker tool.
+
 ---
 
 ## Two ways in
 
-**Quick path (how the existing PoCs were actually made).** Upload a finished PoC (for example, the AI in public administration PoC, v2.1) together with your policy (and any sources you have), and ask:
+**Quick path (how the existing PoCs were actually made).** Upload the kit files and a finished PoC (for example, the AI in public administration PoC, v2.1), write your policy in one paragraph (or pick one of the practice policies in the kit), and ask:
 
-> Do the same for my policy: ⟨POLICY⟩. Use the attached PoC as the template for structure, tone and level of claim. Search the web for the theory and evidence specific to my policy, and use any sources I attached. Re-derive every mechanism for my policy; do not copy the template's content or its structure of states. List every reference you use so I can check it. Give me the finished PoC as a document file I can download (Word, or PDF if Word is not possible).
+> First, tell me which of the attached files you can read, whether you can search the web, and whether you can create a Word or PDF file. Then do the same for my policy: ⟨POLICY⟩. Use the attached PoC as the template for structure, tone and level of claim. Search the web for the theory and evidence specific to my policy, and use any sources I attached. Re-derive every mechanism for my policy; do not copy the template's content or its structure of states. List every reference you use so I can check it. Give me the full PoC as a document file I can download (Word, or PDF if Word is not possible).
 
 This replaces steps 1–4. **Steps 5–8 remain compulsory** before the PoC is dated: in the worked example, the checks that came late are exactly what changed the document between version 1 and version 2.
 
@@ -32,7 +40,20 @@ Work **one step at a time**. At the end of each step:
 
 Do not move to the next step until the analyst says so. If the analyst takes the quick path and asks for the whole PoC at once, write it in full in one go instead.
 
-**Deliver the PoC as a document file.** When the PoC is drafted, provide it as a file the analyst can download: a Word document (.docx), or a PDF if you cannot create Word files. If you cannot create files at all, say so and give the full text in your reply so the analyst can paste it into a document.
+**Step 0 — before anything else, confirm what you can read and do.** In two or three lines:
+
+1. list each uploaded file you can open and read (by name), and any you cannot;
+2. say whether you can search the web;
+3. say whether you can create a Word or PDF file.
+
+If you cannot read the example PoC or the Foundations Companion, or cannot search the web, say so plainly and stop until the analyst responds. Do not proceed as if a missing file were present.
+
+**Deliver the PoC.**
+
+- **If you can create files:** put the **full** PoC in a Word document (.docx), or a PDF if Word is not possible. Do not shorten, condense or summarise it in the file; the file must contain everything you would write in the reply.
+- **If you cannot create files:** say so, and give the full text in your reply, in sections the analyst can paste into a document.
+- **Figures:** draw real figures when you can. If you cannot draw a figure, describe it in one sentence. Never leave a figure caption without a figure.
+- **Keep the document clean.** Remarks addressed to the analyst (your assessment, next steps, what you could not do) go in your chat reply, not inside the PoC.
 
 ---
 
@@ -80,14 +101,15 @@ Whatever the source, every reference goes through step 6. If the AI found it, th
 
 1. **The architecture is fixed; the content changes.** Keep the seven dimensions and their couplings. Re-derive every mechanism for the new policy. Relabelling another domain's model does not work.
 2. **Search, do not remember.** Anchor every mechanism, figure and citation in a source found through web search or in the uploaded files. Never cite from memory.
-3. **Separate verified from illustrative.** Every figure is either verified against its source or clearly flagged as illustrative.
+3. **Separate verified from illustrative.** Every figure is either verified against its source or clearly flagged as illustrative. State which countries, years or population each figure covers; do not call a figure "global" or "national" unless the source does.
 4. **Report disconfirming evidence as prominently as supporting evidence.** If a source cuts against the PoC, say so in the body of the PoC.
 5. **No results without a model.** Do not write "the model shows" or "the result is" when no model has been run. Write "the PoC proposes" or "the hypothesis is".
-6. **Keep contested questions contested.** No fixed heroes or villains in the narrative dimension.
+6. **Keep contested questions contested.** No fixed heroes or villains in the narrative dimension. Leverage depth describes where an intervention acts in the system, not whether it works: do not call a policy option "shallow" or "ineffective" as a finding when the evidence on it is mixed.
 7. **Stay neutral.** Describe models and choices; never rank or judge governments, regimes or institutions. Do not name a specific country's live policy unless the analyst asks for it.
 8. **Final product only.** The PoC shows the finished analysis, not the revision history or the process notes.
 9. **Plain language.** Short sentences. Explain each technical term the first time it appears.
 10. **Derive the structure; do not copy it.** The example PoC has three attractors, one of them hidden, and an AND gate. Neither is required. Derive the number of stable states, and whether the binding constraint is a strict AND gate, an additive effect or something else, only from the evidence for this policy. A policy may have two states or four, and no gate at all.
+11. **Use only the notation in the uploaded files.** Name loops, states and conditions after what they do in this policy (for example "R1 — professional depletion"). Do not import labels or variable names from other CPAF models, earlier conversations or other sources.
 
 ---
 
@@ -161,9 +183,15 @@ Whatever the source, every reference goes through step 6. If the AI found it, th
 
 - a link to the primary source;
 - the exact claim it supports in the draft;
-- its status: **verified** (you opened the source and it says this), **illustrative** (kept but flagged), or **drop** (could not be found or does not say this).
+- its status, using only these labels:
+  - **full text read**: you opened the publication itself and it says this;
+  - **abstract read**: you read the abstract or the publisher's summary only;
+  - **located only**: you found the reference (for example in search results) but did not read it;
+  - **drop**: it could not be found, or it does not say this.
 
-Then remove the dropped items from the draft and flag the illustrative ones in the text.
+  Never call a reference "verified" on the strength of a search snippet. Write organisation names exactly as the source does; do not expand an acronym unless the source spells it out.
+
+Then remove the dropped items from the draft, and flag in the text any claim that rests only on an "abstract read" or "located only" source.
 
 **Analyst checks:** opens each source and signs off on every verified reference. Papers that describe the topic but do not support the mechanism can be marked "situating only" and left out of the PoC.
 
