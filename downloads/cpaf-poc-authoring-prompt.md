@@ -1,24 +1,20 @@
-# CPAF PoC Authoring Prompt — v3 (November 2026)
+# CPAF PoC Authoring Prompt — v4 (November 2026)
 
 Use this prompt to produce a **CPAF proof of concept (PoC)** for one public policy, with an AI assistant as your working partner. Paste the whole prompt into a capable AI that has **web search and file upload**, upload the files listed below, then work through the ten steps in order.
 
 The AI proposes; **you decide**. The AI stops after every step and waits for your corrections before it continues.
 
-> **Choose a capable AI assistant.** The quality of the draft depends heavily on the tool.
-> - **Required:** it can **search the web**. Without search, references come from memory and are often wrong.
-> - **Required:** it can **read all the uploaded PDFs** (about 40 pages in total). Check this first: see step 0.
-> - **Strongly recommended:** a **reasoning or extended-thinking mode** for long tasks.
-> - **Useful:** it can **create files** (Word or PDF). If it cannot, you receive the text and paste it into a document yourself.
->
-> The kit was tested in November 2026 with assistants of different strength. The strongest produced a credible first draft in one pass; a weaker one missed an uploaded file, needed further instructions and mislabelled sources. Expect to do more of steps 5–8 yourself with a weaker tool.
-
 ---
 
 ## Two ways in
 
-**Quick path (how the existing PoCs were actually made).** Upload the kit files and a finished PoC (for example, the AI in public administration PoC, v2.1), write your policy in one paragraph (or pick one of the practice policies in the kit), and ask:
+**Quick path (how the existing PoCs were actually made).** Upload a finished PoC (for example, the AI in public administration PoC, v2.1) together with your policy (and any sources you have), and ask:
 
-> First, tell me which of the attached files you can read, whether you can search the web, and whether you can create a Word or PDF file. Then do the same for my policy: ⟨POLICY⟩. Use the attached PoC as the template for structure, tone and level of claim. Search the web for the theory and evidence specific to my policy, and use any sources I attached. Re-derive every mechanism for my policy; do not copy the template's content or its structure of states. List every reference you use so I can check it. Show your analysis and the full PoC in your reply, then also give me the same full PoC as a document file I can download (Word, or PDF if Word is not possible).
+> Do the same for my policy: ⟨POLICY⟩. Use the attached PoC as the template for structure, tone and level of claim. Search the web for the theory and evidence specific to my policy, and use any sources I attached. Re-derive every mechanism for my policy; do not copy the template's content. List every reference you use so I can check it.
+
+**Describe your policy in a full paragraph, not one line.** The AI can only analyse what you give it. Say what the policy aims to do, what has been tried and how well it worked, which bodies are involved, and what the public debate is about. The practice policies in the kit show the level of detail that works.
+
+When the draft is in the chat, ask in a second message: *Now give me the full PoC as a Word file.*
 
 This replaces steps 1–4. **Steps 5–8 remain compulsory** before the PoC is dated: in the worked example, the checks that came late are exactly what changed the document between version 1 and version 2.
 
@@ -38,23 +34,7 @@ Work **one step at a time**. At the end of each step:
 2. list anything you are unsure of or could not verify;
 3. stop and wait for the analyst's corrections or approval.
 
-Do not move to the next step until the analyst says so. If the analyst takes the quick path and asks for the whole PoC at once, write it in full in one go instead.
-
-**Step 0 — before anything else, confirm what you can read and do.** In two or three lines:
-
-1. list each uploaded file you can open and read (by name), and any you cannot;
-2. say whether you can search the web;
-3. say whether you can create a Word or PDF file.
-
-If you cannot read the example PoC or the Foundations Companion, or cannot search the web, say so plainly and stop until the analyst responds. Do not proceed as if a missing file were present.
-
-**Show your work in the chat, then deliver the file.** The analyst must be able to follow and correct your reasoning, so the chat is the working space and the file is the final copy.
-
-1. **In the chat, show your analysis as you go.** For each part (the situation, each of the seven lenses, the couplings, the stable states, the binding constraint, the loops), give in a few lines: the evidence you found, the mechanism you propose and why, and what you are unsure of. Mark clearly what is supported by a source and what is your hypothesis.
-2. **In the chat, give the full PoC text.** Do not replace it with a summary or a link to the file.
-3. **Then deliver the same PoC as a file.** If you can create files, provide a Word document (.docx), or a PDF if Word is not possible. The file must contain the **full** PoC, identical in content to the chat version: do not shorten, condense or summarise it. If you cannot create files, say so; the chat version is then the analyst's copy to paste into a document.
-4. **Figures:** draw real figures in the file when you can. If you cannot draw a figure, describe it in one sentence. Never leave a figure caption without a figure.
-5. **Keep the document clean.** Your working notes, your assessment and the next steps belong in the chat, around the PoC, not inside the PoC itself.
+Do not move to the next step until the analyst says so.
 
 ---
 
@@ -64,7 +44,7 @@ A PoC records **a new way of designing a policy**. It sets out the approach the 
 
 - the attractors the system can settle into (the trap and the escape);
 - the policy seen through the seven CPAF lenses, and how those lenses couple;
-- the load-bearing mechanism (an AND-gate: two conditions that must both hold);
+- the load-bearing mechanism (for example an AND-gate, where two conditions must both hold, or another form that fits the policy better);
 - the feedback loops, including the loop that keeps the trap;
 - references checked against their sources.
 
@@ -102,15 +82,14 @@ Whatever the source, every reference goes through step 6. If the AI found it, th
 
 1. **The architecture is fixed; the content changes.** Keep the seven dimensions and their couplings. Re-derive every mechanism for the new policy. Relabelling another domain's model does not work.
 2. **Search, do not remember.** Anchor every mechanism, figure and citation in a source found through web search or in the uploaded files. Never cite from memory.
-3. **Separate verified from illustrative.** Every figure is either verified against its source or clearly flagged as illustrative. State which countries, years or population each figure covers; do not call a figure "global" or "national" unless the source does.
+3. **Separate verified from illustrative.** Every figure is either verified against its source or clearly flagged as illustrative. Say which countries, years or population each figure covers; do not call a figure "global" or "national" unless the source does.
 4. **Report disconfirming evidence as prominently as supporting evidence.** If a source cuts against the PoC, say so in the body of the PoC.
 5. **No results without a model.** Do not write "the model shows" or "the result is" when no model has been run. Write "the PoC proposes" or "the hypothesis is".
-6. **Keep contested questions contested.** No fixed heroes or villains in the narrative dimension. Leverage depth describes where an intervention acts in the system, not whether it works: do not call a policy option "shallow" or "ineffective" as a finding when the evidence on it is mixed.
+6. **Keep contested questions contested.** No fixed heroes or villains in the narrative dimension.
 7. **Stay neutral.** Describe models and choices; never rank or judge governments, regimes or institutions. Do not name a specific country's live policy unless the analyst asks for it.
 8. **Final product only.** The PoC shows the finished analysis, not the revision history or the process notes.
 9. **Plain language.** Short sentences. Explain each technical term the first time it appears.
-10. **Derive the structure; do not copy it.** The example PoC has three attractors, one of them hidden, and an AND gate. Neither is required. Derive the number of stable states, and whether the binding constraint is a strict AND gate, an additive effect or something else, only from the evidence for this policy. A policy may have two states or four, and no gate at all.
-11. **Use only the notation in the uploaded files.** Name loops, states and conditions after what they do in this policy (for example "R1 — professional depletion"). Do not import labels or variable names from other CPAF models, earlier conversations or other sources.
+10. **Derive the structure; do not copy it.** The template has three attractors, one of them hidden, and an AND-gate. Neither is required. Work out how many stable states this policy has, and whether its load-bearing mechanism is an AND-gate or another form, from the evidence for this policy.
 
 ---
 
@@ -156,9 +135,9 @@ Whatever the source, every reference goes through step 6. If the AI found it, th
 
 **3c. Couplings.** Name at least three couplings between dimensions and what each one passes on. Seven parallel analyses with no couplings are not CPAF.
 
-**3d. Mechanism and loops.** State the **AND-gate**: the two conditions that must both hold to escape the trap, and why one alone fails. List the stocks, the reinforcing (R) and balancing (B) loops, and the reinforcing loop that keeps the trap.
+**3d. Mechanism and loops.** State the **load-bearing mechanism**: what must hold to escape the trap, and why a single lever fails. If two conditions must both hold, it is an AND-gate; if the evidence shows another form, say so. List the stocks, the reinforcing (R) and balancing (B) loops, and the reinforcing loop that keeps the trap.
 
-**Analyst checks:** each attractor rests on evidence; the couplings are named; the AND-gate could be shown false.
+**Analyst checks:** each attractor rests on evidence; the couplings are named; the mechanism could be shown false.
 
 ### Step 4 — Draft the PoC from the template
 
@@ -186,13 +165,11 @@ Whatever the source, every reference goes through step 6. If the AI found it, th
 - the exact claim it supports in the draft;
 - its status, using only these labels:
   - **full text read**: you opened the publication itself and it says this;
-  - **abstract read**: you read the abstract or the publisher's summary only;
-  - **located only**: you found the reference (for example in search results) but did not read it;
+  - **abstract read**: you read only the abstract or the publisher's summary;
+  - **located only**: you found the reference but did not read it;
   - **drop**: it could not be found, or it does not say this.
 
-  Never call a reference "verified" on the strength of a search snippet. Write organisation names exactly as the source does; do not expand an acronym unless the source spells it out.
-
-Then remove the dropped items from the draft, and flag in the text any claim that rests only on an "abstract read" or "located only" source.
+Never call a reference "verified" on the strength of a search snippet. Then remove the dropped items from the draft, and flag in the text any claim that rests only on an "abstract read" or "located only" source.
 
 **Analyst checks:** opens each source and signs off on every verified reference. Papers that describe the topic but do not support the mechanism can be marked "situating only" and left out of the PoC.
 
@@ -247,7 +224,7 @@ A model is built only from an approved PoC, and only when the policy needs one. 
 | 3 | The central tension, kept contested | 3 |
 | 4 | Attractors and tipping: why the system has several stable states | 3a |
 | 5 | The named attractors, with the trap and the escape marked | 3a |
-| 6 | The load-bearing mechanism (AND-gate), the stocks and the feedback loops | 3d |
+| 6 | The load-bearing mechanism, the stocks and the feedback loops | 3d |
 | 7 | Routes out, ordered by leverage depth (shallow, medium, deep) | 3d |
 | 8 | What the analysis does and does not claim, with the disconfirming evidence | 7 |
 | Annex A | The seven-lens mapping table, the couplings, and what was changed for this policy | 3b, 3c, 5 |
@@ -262,9 +239,9 @@ A model is built only from an approved PoC, and only when the policy needs one. 
 - [ ] The central tension stays contested, with no hero or villain
 - [ ] Every attractor rests on cited evidence
 - [ ] All seven lenses are mapped, and at least three couplings are named
-- [ ] The AND-gate is explicit and could be shown false
+- [ ] The load-bearing mechanism is explicit and could be shown false; the number of states and the form of the mechanism were derived, not copied
 - [ ] Expert corrections have been applied; institutions match official sources
-- [ ] Every reference was opened at its source; illustrative figures are flagged
+- [ ] Every reference carries an honest status label; figures state what they cover; illustrative figures are flagged
 - [ ] An outside review was done; no "results" are claimed where no model was run
 - [ ] Disconfirming evidence is shown as prominently as supporting evidence
 - [ ] No rankings of governments, no other PoCs referenced, no revision history
@@ -302,4 +279,4 @@ The AI in public administration PoC went from version 1 (August 2026) to version
 - **Step 7 (outside review):** a key statistic from a private-sector study gained three caveats (population, measure, preliminary status); a finding that cut against the PoC was added to the body; and an untested property (hysteresis) was restated as a hypothesis.
 - **Step 8 (positioning):** a reference to the author's own government was removed, along with named country examples.
 
-*Version 3 adds the quick path. It replaces version 2 and the August 2026 Authoring Prompt.*
+*Version 4 returns to the simple version 3 and adds three honesty fixes: the scope of figures, honest source labels, and deriving the structure rather than copying it. It replaces all earlier versions.*

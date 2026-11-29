@@ -2,7 +2,7 @@
 
 Use one of these to practise the method before you work on your own policy. Each is written the way the quick path expects: one paragraph on what the policy aims to do and where it stands today. None names a country, so you can practise with public, international evidence only.
 
-Paste the paragraph into the quick-path message in the Authoring Prompt, in place of ⟨POLICY⟩.
+Paste the paragraph into the first message (see the start-here sheet), in place of the bracket.
 
 ---
 
