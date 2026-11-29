@@ -55,7 +55,7 @@ If the AI cannot create files, copy the text from the chat into a document yours
 
 - **The draft is a first draft** (steps 1 to 4 of the method), not a finished PoC.
 - **Then the part only you can do** (steps 5 to 8): correct it from your own expertise, open every reference at its source, ask someone who did not write it to challenge it, and check that it judges no government. You can ask the AI to walk you through them: *"Now take me through step 5."*
-- **Compare** your draft with `6_Practice_example_first_draft_rural_teachers.pdf`, an unedited first draft with the problems that still had to be fixed.
+- **Compare** your draft with `6_Practice_example_first_draft_rural_teachers.pdf`, an unfinished first draft made with this kit and not yet verified. You can also use it to practise steps 5 to 8.
 
 ## Quick check of the draft
 
