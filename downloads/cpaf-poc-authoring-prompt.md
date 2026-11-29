@@ -14,6 +14,8 @@ The AI proposes; **you decide**. The AI stops after every step and waits for you
 
 This replaces steps 1–4. **Steps 5–8 remain compulsory** before the PoC is dated: in the worked example, the checks that came late are exactly what changed the document between version 1 and version 2.
 
+**Time to allow:** a first PoC takes between 8 and 24 working hours, depending on the policy and how much checking the sources need.
+
 **Step-by-step path.** Follow all ten steps below, with the AI stopping after each one. Slower, but better for a first PoC or for learning the method.
 
 ---
