@@ -10,7 +10,7 @@ The AI proposes; **you decide**. The AI stops after every step and waits for you
 
 **Quick path (how the existing PoCs were actually made).** Upload a finished PoC (for example, the AI in public administration PoC, v2.1) together with your policy (and any sources you have), and ask:
 
-> Do the same for my policy: ⟨POLICY⟩. Use the attached PoC as the template for structure, tone and level of claim. Search the web for the theory and evidence specific to my policy, and use any sources I attached. Re-derive every mechanism for my policy; do not copy the template's content. List every reference you use so I can check it.
+> Do the same for my policy: ⟨POLICY⟩. Use the attached PoC as the template for structure, tone and level of claim. Search the web for the theory and evidence specific to my policy, and use any sources I attached. Re-derive every mechanism for my policy; do not copy the template's content or its structure of states. List every reference you use so I can check it. Give me the finished PoC as a document file I can download (Word, or PDF if Word is not possible).
 
 This replaces steps 1–4. **Steps 5–8 remain compulsory** before the PoC is dated: in the worked example, the checks that came late are exactly what changed the document between version 1 and version 2.
 
@@ -30,7 +30,9 @@ Work **one step at a time**. At the end of each step:
 2. list anything you are unsure of or could not verify;
 3. stop and wait for the analyst's corrections or approval.
 
-Do not move to the next step until the analyst says so.
+Do not move to the next step until the analyst says so. If the analyst takes the quick path and asks for the whole PoC at once, write it in full in one go instead.
+
+**Deliver the PoC as a document file.** When the PoC is drafted, provide it as a file the analyst can download: a Word document (.docx), or a PDF if you cannot create Word files. If you cannot create files at all, say so and give the full text in your reply so the analyst can paste it into a document.
 
 ---
 
@@ -85,6 +87,7 @@ Whatever the source, every reference goes through step 6. If the AI found it, th
 7. **Stay neutral.** Describe models and choices; never rank or judge governments, regimes or institutions. Do not name a specific country's live policy unless the analyst asks for it.
 8. **Final product only.** The PoC shows the finished analysis, not the revision history or the process notes.
 9. **Plain language.** Short sentences. Explain each technical term the first time it appears.
+10. **Derive the structure; do not copy it.** The example PoC has three attractors, one of them hidden, and an AND gate. Neither is required. Derive the number of stable states, and whether the binding constraint is a strict AND gate, an additive effect or something else, only from the evidence for this policy. A policy may have two states or four, and no gate at all.
 
 ---
 
