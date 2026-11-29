@@ -1,6 +1,6 @@
 # Start here: your first CPAF proof of concept
 
-Four steps. About 15 minutes to start; the AI then writes a first draft. Allow 8 to 24 working hours in total for a first PoC, most of it for the checks in steps 5 to 8.
+Four steps. About 15 minutes to start; the AI then writes a first draft. Your checks (steps 5 to 8) then turn it into a first checked draft in about 8 to 24 working hours; finalising it depends on the policy's scope.
 
 ---
 
