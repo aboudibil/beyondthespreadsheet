@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPAF v6 · AI in Public Administration — dashboard</title>
+<style>
+  :root{
+    --ink:#0e1a24; --ink2:#132534; --panel:#16293a; --line:#274357;
+    --parch:#e9e4d6; --parch-dim:#a9b6bf; --muted:#6f8494;
+    --gold:#c9a24b; --gold-dim:#8f7636;
+    --sustain:#4fae7f; --shadow:#d1554e; --purg:#9aa7b0; --grid:#213a4d; --blue:#7fb0d0;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:radial-gradient(1200px 600px at 82% -12%, #163046 0%, transparent 60%), var(--ink);
+    color:var(--parch);font:13px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;}
+  .wrap{max-width:1360px;margin:0 auto;padding:16px 16px 40px}
+  /* header */
+  .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
+  .title{font:400 18px/1.1 Georgia,serif}.title b{font-weight:700}
+  .title small{display:block;font:600 9px/1 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+  .status{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-left:auto;font:11px ui-monospace,monospace}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;border:1px solid var(--line);background:var(--ink2);font-weight:700}
+  .pill .d{width:9px;height:9px;border-radius:50%}
+  .status .kv{color:var(--muted)} .status .kv b{color:var(--parch)}
+  .tl{display:flex;align-items:center;gap:8px} .tl input{width:150px}
+  button{font:600 10.5px ui-monospace,monospace;cursor:pointer;background:transparent;color:var(--parch-dim);border:1px solid var(--line);border-radius:6px;padding:6px 9px;transition:.15s}
+  button:hover{border-color:var(--gold);color:var(--parch)}
+  button.primary{background:var(--gold);color:#1a1206;border-color:var(--gold)}
+  input[type=range]{-webkit-appearance:none;height:3px;background:var(--line);border-radius:3px;outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--parch);border:2px solid var(--gold);cursor:pointer}
+  input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--parch);border:2px solid var(--gold);cursor:pointer}
+  select{width:100%;background:var(--ink2);color:var(--parch);border:1px solid var(--line);border-radius:5px;padding:4px;font:11px ui-monospace,monospace}
+  /* dashboard grid */
+  .dash{display:grid;grid-template-columns:236px minmax(0,1fr) 288px;gap:14px;align-items:start}
+  @media(max-width:1120px){.dash{grid-template-columns:1fr}}
+  .col{display:flex;flex-direction:column;gap:12px}
+  .card{background:linear-gradient(180deg,var(--panel),var(--ink2));border:1px solid var(--line);border-radius:9px;padding:10px 11px}
+  .card h3{font:600 10px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--parch-dim);margin:0 0 6px}
+  .card .lg{font:9.5px ui-monospace,monospace;color:var(--muted);margin:-2px 0 6px}
+  .card canvas,.card svg{width:100%;display:block}
+  /* dimension cards */
+  .dim{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--ink2);border:1px solid var(--line);border-left-width:3px;border-radius:7px;padding:8px 10px}
+  .dim .l{font:600 8.5px ui-monospace,monospace;letter-spacing:.05em;color:var(--muted)}
+  .dim .n{font:600 11px/1.2 system-ui;color:var(--parch)}
+  .dim .v{font:700 15px ui-monospace,monospace;text-align:right}
+  .dim .s{font:8.5px ui-monospace,monospace;text-align:right;color:var(--parch-dim)}
+  .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .chip{font:600 8px ui-monospace,monospace;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:3px 5px}
+  /* controls */
+  .presets{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+  .presets button{padding:5px 7px;font-size:9.5px}
+  .ctl{margin-bottom:9px}
+  .ctl label{display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px}
+  .ctl label .val{font:600 11px ui-monospace,monospace;color:var(--gold)}
+  .ctl input[type=range]{width:100%}
+  .hint{font-size:9px;color:var(--muted);margin-top:1px}
+  /* outcomes */
+  .out{text-align:center;padding:6px 0}
+  .out .st{font:700 15px Georgia,serif;letter-spacing:.3px}
+  .out .esc{font:700 30px ui-monospace,monospace;line-height:1;margin-top:4px}
+  .bars{display:flex;height:20px;border-radius:5px;overflow:hidden;border:1px solid var(--line);margin:8px 0}
+  .bars span{display:flex;align-items:center;justify-content:center;font:600 9px ui-monospace,monospace;color:#0e1a24}
+  .split{font:9.5px ui-monospace,monospace;color:var(--parch-dim);line-height:1.7}
+  .swatch{display:inline-block;width:16px;height:2px;vertical-align:middle;margin-right:4px}
+  .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:520px){.cgrid{grid-template-columns:1fr}}
+  .lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media(max-width:520px){.lgrid{grid-template-columns:1fr}}
+  .loops{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+  .loop{font:600 8.5px ui-monospace,monospace;padding:3px 7px;border-radius:14px;border:1px solid var(--line);color:var(--muted);background:#101f2b}
+  .loop.on{color:#0e1a24}
+  .note{font:9px/1.4 ui-monospace,monospace;color:var(--muted);margin-top:6px;border-left:2px solid var(--gold-dim);padding-left:8px}
+  .refs{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+  .refs h3{font:600 10px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--parch-dim);margin:0 0 8px}
+  .refs .grp{font:10.5px/1.5 Georgia,serif;color:var(--parch-dim);margin-bottom:6px}
+  .refs .grp b{font:600 9px ui-monospace,monospace;color:var(--gold);text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:2px}
+  footer{margin-top:14px;color:var(--muted);font:10px/1.5 ui-monospace,monospace}
+  .anagrid{display:grid;grid-template-columns:296px 1fr;gap:16px}@media(max-width:760px){.anagrid{grid-template-columns:1fr}}
+  .tier{font:600 8.5px ui-monospace,monospace;letter-spacing:.06em;color:var(--gold);text-transform:uppercase;margin:9px 0 3px}
+  .ivrow{display:flex;align-items:flex-start;gap:7px;padding:3px 0;font-size:11px;cursor:pointer}
+  .ivrow input{margin-top:2px}
+  .ivrow .nm{color:var(--parch)} .ivrow .dl{color:var(--muted);font:8.5px ui-monospace,monospace}
+  .anahead{font:700 22px ui-monospace,monospace;line-height:1}
+  .bbchip{display:inline-block;font:600 9px ui-monospace,monospace;padding:3px 8px;border-radius:12px;margin:2px 4px 2px 0}
+  .loobar{display:flex;align-items:center;gap:6px;margin:3px 0;font:9px ui-monospace,monospace}
+  .loobar .lb{width:118px;color:var(--parch-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .loobar .track{flex:1;height:9px;background:#101f2b;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+  .loobar .fill{height:100%}
+  .loobar .pc{width:34px;text-align:right;color:var(--muted)}
+.loobar .lootag{width:86px;text-align:left;color:var(--muted);white-space:nowrap}
+.leftcol{position:sticky;top:10px;align-self:start;max-height:calc(100vh - 20px);overflow-y:auto;overflow-x:hidden}
+@media(max-width:1100px){.leftcol{position:static;max-height:none;overflow:visible}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- HEADER -->
+  <div class="top">
+    <div class="title"><small>CPAF v6 · Computational Policy Analysis Framework — transferability PoC</small>
+      AI in Public Administration, <b>seven coupled lenses</b></div>
+    <div class="status">
+      <span class="pill" id="stpill"><span class="d" id="stdot"></span><span id="ststate">PILOT PURGATORY</span></span>
+      <span class="kv">P(escape) <b id="hescape">—</b></span>
+      <span class="kv">shock <b id="hshock">yr5 · 0.30</b></span>
+      <span class="tl">Y<input type="range" id="scrub" min="0" max="179" step="1" value="179"><b id="scrubyr" style="font:600 11px ui-monospace,monospace;color:var(--gold)">15y</b></span>
+      <button class="primary" id="playbtn">▶ Run</button>
+      <button id="mcbtn">Monte Carlo</button>
+      <button id="reset">Reset</button>
+    </div>
+  </div>
+
+  <div class="dash">
+    <!-- LEFT: seven dimensions + coupling network -->
+    <div class="col leftcol">
+      <div class="card">
+        <h3>Seven dimensions</h3>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div class="dim" id="d1"><div><div class="l">D1 · GRAPH</div><div class="n">Network</div></div><div><div class="v" id="d1v">—</div><div class="s" id="d1s"></div></div></div>
+          <div class="dim" id="d2"><div><div class="l">D2 · ATTRACTOR</div><div class="n">System state</div></div><div><div class="v" id="d2v" style="font-size:10px">—</div></div></div>
+          <div class="dim" id="d3"><div><div class="l">D3 · NARRATIVE</div><div class="n">Narrative frame</div></div><div><div class="v" id="d3v">—</div><div class="s" id="d3s"></div></div></div>
+          <div class="dim" id="d4"><div><div class="l">D4 · SYSTEM DYN.</div><div class="n">Feedback loops</div></div><div><div class="s" id="d4s" style="font-size:9px">—</div></div></div>
+          <div class="dim" id="d5"><div><div class="l">D5 · SPATIOTEMP.</div><div class="n">Deploy→embed lag</div></div><div><div class="v" id="d5v">—</div></div></div>
+          <div class="dim" id="d6"><div><div class="l">D6 · AGENT-BASED</div><div class="n">Adoption split</div></div><div><div class="s" id="d6s" style="font-size:9px">—</div></div></div>
+          <div class="dim" id="d7"><div><div class="l">D7 · MONTE CARLO</div><div class="n">Escape prob.</div></div><div><div class="v" id="d7v">—</div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Dimension coupling network</h3>
+        <div class="lg">edges brighten as flow passes</div>
+        <svg id="wheel" viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+    </div>
+
+    <!-- CENTER: diagrams -->
+    <div class="col">
+      <div class="card">
+        <h3>D4 · causal loop diagram — loops light while firing</h3>
+        <div class="lg">A <b>reinforcing</b> loop amplifies a direction (virtuous or vicious); a <b>balancing</b> loop pushes back toward stability. The +/− on each arrow is its polarity. A loop lights only while active, and turns red when a reinforcing loop goes vicious.</div>
+        <svg id="cld" viewBox="0 0 480 250" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="loops">
+          <span class="loop" id="lp_R1">Capability &amp; learning · reinforcing</span>
+          <span class="loop" id="lp_R2">Trust &amp; early wins · reinforcing</span>
+          <span class="loop" id="lp_B1">Governance brake · balancing</span>
+          <span class="loop" id="lp_R3">Shadow-AI / debt trap · reinforcing</span>
+        </div>
+        <div class="note">"Governance debt" = the PoC's technical-and-governance debt stock (unaudited, ungoverned deployments) — <b>not public / government borrowing</b>. This model shares no variables with the sovereign-debt instrument.</div>
+      </div>
+      <div class="card">
+        <h3>D4/D5 · trajectory over 15 years</h3>
+        <div class="lg"><span class="swatch" style="background:var(--shadow)"></span>adoption &nbsp;<span class="swatch" style="background:var(--sustain)"></span>embedded &nbsp;<span class="swatch" style="background:var(--gold)"></span>control &nbsp;<span class="swatch" style="background:#e9e4d6"></span>capability &nbsp;· line=now, dashed=shock</div>
+        <canvas id="ts" width="700" height="132"></canvas>
+      </div>
+      <div class="cgrid">
+        <div class="card">
+          <h3>D2 · attractor basin — trajectory + Monte Carlo cloud</h3>
+          <canvas id="basin" width="400" height="210"></canvas>
+          <div class="lg">bright point = where the run is now · faint dots = where the 200 shocked runs end, coloured by basin</div>
+        </div>
+        <div class="card">
+          <h3>D7 · Monte Carlo — escape distribution (200 runs)</h3>
+          <canvas id="mchist" width="400" height="196"></canvas>
+          <div class="lg" id="mchlab" style="margin-top:6px">escape distribution — press Monte Carlo</div>
+        </div>
+      </div>
+      <div class="lgrid">
+        <div class="card"><h3>D1 · network</h3><canvas id="l_net" width="210" height="130"></canvas></div>
+        <div class="card"><h3>D3 · narrative</h3><canvas id="l_nar" width="210" height="130"></canvas></div>
+        <div class="card"><h3>D6 · agents</h3><canvas id="l_abm" width="210" height="130"></canvas></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: controls + outcomes -->
+    <div class="col">
+      <div class="card">
+        <div class="out">
+          <div class="st" id="ststate2">PILOT PURGATORY</div>
+          <div style="font:9.5px ui-monospace,monospace;color:var(--muted);margin-top:2px">probability to escape</div>
+          <div class="esc" id="pescape">—</div>
+          <div style="font:9px ui-monospace,monospace;color:var(--muted)">median escape: <span id="tescape">—</span></div>
+        </div>
+        <div class="bars" id="mcbars"><span style="flex:1;background:var(--line);color:var(--parch-dim)">run Monte Carlo</span></div>
+        <div class="split">
+          <div><span class="swatch" style="background:var(--purg)"></span>purgatory<b id="mc_purg" style="float:right;color:var(--purg)">—</b></div>
+          <div><span class="swatch" style="background:var(--sustain)"></span>sustained<b id="mc_sust" style="float:right;color:var(--sustain)">—</b></div>
+          <div><span class="swatch" style="background:var(--shadow)"></span>shadow<b id="mc_shad" style="float:right;color:var(--shadow)">—</b></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Configuration</h3>
+        <div class="presets" id="presets">
+          <button data-p="baseline">Baseline</button>
+          <button data-p="capability">Cap. only</button>
+          <button data-p="coordination">Coord. only</button>
+          <button data-p="buytools">Buy tools</button>
+          <button data-p="full">Full</button>
+        </div>
+        <div class="ctl"><label>Capability <span class="val" id="v_cap">0.10</span></label><input type="range" id="cap" min="0" max="1" step="0.05" value="0.1"></div>
+        <div class="ctl"><label>Coordination <span class="val" id="v_coord">0.10</span></label><input type="range" id="coord" min="0" max="1" step="0.05" value="0.1"></div>
+        <div class="ctl"><label>Governance <span class="val" id="v_gov">0.10</span></label><input type="range" id="gov" min="0" max="1" step="0.05" value="0.1"></div>
+        <div class="ctl"><label>Tool-buying push <span class="val" id="v_tool">0.40</span></label><input type="range" id="tool" min="0" max="1" step="0.05" value="0.4"></div>
+        <div class="ctl"><label>Narrative frame · automation↔augmentation <span class="val" id="v_aug">0.40</span></label><input type="range" id="aug" min="0" max="1" step="0.05" value="0.4"></div>
+        <h3 style="margin-top:6px">Public-failure shock</h3>
+        <div class="ctl"><label>Year <span class="val" id="v_syr">5</span></label><input type="range" id="syr" min="0" max="15" step="1" value="5"></div>
+        <div class="ctl"><label>Size <span class="val" id="v_smag">0.30</span></label><input type="range" id="smag" min="0" max="0.6" step="0.02" value="0.3"></div>
+      </div>
+
+      <div class="card">
+        <h3>Escape-probability curve</h3>
+        <div class="lg">P(escape) as the swept lever goes 0→1 — the AND-gate</div>
+        <div class="ctl"><select id="sweepvar"><option value="coord">Sweep: Coordination</option><option value="cap">Sweep: Capability</option><option value="gov">Sweep: Governance</option><option value="tool">Sweep: Tool-buying</option></select></div>
+        <canvas id="sweep" width="264" height="120"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- references -->
+  <!-- INTERVENTION INTERACTION ANALYSIS -->
+  <div class="card" style="margin-top:14px">
+    <h3>Intervention interaction analysis</h3>
+    <div class="lg">Which interventions are the structural backbone, and which are redundant. ~60 replicated runs per test; the backbone is found by shedding the most-redundant intervention repeatedly until escape breaks — not a one-at-a-time test (which hides the backbone).</div>
+    <div class="anagrid">
+      <div>
+        <div id="anacat"></div>
+        <button class="primary" id="anabtn" style="margin-top:10px">Analyse interactions</button>
+        <span id="anastat" style="font:9.5px ui-monospace,monospace;color:var(--muted);margin-left:8px"></span>
+      </div>
+      <div id="anaresults" style="font-size:11px;color:var(--parch-dim)">Select interventions on the left, then Analyse.</div>
+    </div>
+    <div class="note">Reliability (probability of reaching sustained integration) is the headline; escape time is a median with a range, never a single number. "Hard-essential" = removing it collapses escape; "soft-essential" = escape drops but survives; "redundant" = the rest carry it; "counterproductive" = its presence lowers escape. Necessity is relative to the rest of the set, and findings are specific to the configuration shown. Demonstration gear — the intervention→lever mappings are reasoned assumptions.</div>
+  </div>
+
+  <div class="refs">
+    <h3>References — confirmed anchors</h3>
+    <div class="grp"><b>Mechanism theory &amp; attractors</b>Raisch &amp; Krakowski (2021), AMR 46(1):192–210, doi:10.5465/amr.2018.0072; Holling (1973), Annu. Rev. Ecol. Syst. 4:1–23; Scheffer (2009), Critical Transitions in Nature and Society, Princeton UP, doi:10.1515/9781400833276; Meadows (1999), Leverage Points, The Sustainability Institute.</div>
+    <div class="grp"><b>Method &amp; policy process</b>Barlas (1996), SDR 12(3):183–210; Peters (2015), Pursuing Horizontal Management, Univ. Press of Kansas; Provan &amp; Kenis (2008), JPART 18(2):229–252, doi:10.1093/jopart/mum015; Shanahan, Jones, McBeth &amp; Radaelli (2018), The Narrative Policy Framework, in Theories of the Policy Process (4th ed.), Westview.</div>
+    <div class="grp"><b>Public-sector AI evidence</b>Tangi, Rodriguez Müller &amp; Janssen (2025), Gov. Information Quarterly 42:102055, doi:10.1016/j.giq.2025.102055; Tangi, van Noordt &amp; Rodriguez Müller (2023), Proc. DGO 2023:414–422, doi:10.1145/3598469.3598516; Chen, Gascó-Hernández &amp; Gil-Garcia (2026), Public Administration, doi:10.1111/padm.70051; Peretz-Andersson, Parida, Mikalef &amp; Riveiro (2026), IJIM Data Insights 6:100419, doi:10.1016/j.jjimei.2026.100419; European Commission, JRC (2024), The potential of generative AI for the public sector, JRC139825.</div>
+    <div class="grp"><b>Complexity paradigm &amp; cross-sector corroboration</b>Ilcic, Fuentes &amp; Lawler (2025), Frontiers in AI 8:1562095, doi:10.3389/frai.2025.1562095; Challapally, Pease, Raskar &amp; Chari (2025), The GenAI Divide: State of AI in Business 2025, MIT NANDA.</div>
+    <div class="grp"><b>Framework</b>Abboudi, B. (2026), Modelling Policy Complexity: A Computational Framework for Analysing Multi-Ministry Coordination, JSGP, O.P. Jindal Global University.</div>
+    <div class="grp" style="font:9px ui-monospace,monospace;color:var(--muted)">All references checked against their sources (PoC v2.1, November 2026). Context figures (Brookings, EY, Gartner, OECD, Public First, RAND, UK DSIT/GDS) are dated snapshots; the Gartner figure is a forecast. Model values are illustrative.</div>
+  </div>
+  </div>
+  <footer>Built with the CPAF method · CPAF v6 (Abboudi, 2026). Domain-native transferability demonstration — same coupling architecture, new variable content. Demonstration gear; not procurement, technology, or policy advice.</footer>
+</div>
+
+<script>
+/* ===================== ENGINE (AI-adoption; PoC logic, unchanged) ===================== */
+const H=180;
+const DEFAULTS={cap0:0.25,coord0:0.20,gov0:0.20,adopt0:0.15,embed0:0.05,trust0:0.55,govDebt0:0.0,
+ Lcap:0.1,Lcoord:0.1,Lgov:0.1,Ltool:0.4,Laug:0.4,rCap:0.035,rCoord:0.035,rGov:0.035,rAdopt:0.08,rEmbed:0.030,confirmMonths:6};
+const PRESETS={baseline:{Lcap:0.1,Lcoord:0.1,Lgov:0.1,Ltool:0.4,Laug:0.4},
+ capability:{Lcap:0.85,Lcoord:0.1,Lgov:0.3,Ltool:0.4,Laug:0.5},
+ coordination:{Lcap:0.1,Lcoord:0.85,Lgov:0.3,Ltool:0.4,Laug:0.5},
+ buytools:{Lcap:0.35,Lcoord:0.35,Lgov:0.1,Ltool:0.9,Laug:0.3},
+ full:{Lcap:0.85,Lcoord:0.85,Lgov:0.85,Ltool:0.6,Laug:0.75}};
+const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function makeModel(cfg){
+ const P=Object.assign({},DEFAULTS,cfg||{});
+ const S={t:0,cap:P.cap0,coord:P.coord0,gov:P.gov0,adopt:P.adopt0,embed:P.embed0,trust:P.trust0,govDebt:P.govDebt0,
+  scaleCap:0,control:1,govCap:0,useCases:0,state:'PILOT_PURGATORY',_rawState:'PILOT_PURGATORY',_stateAge:0,
+  hist:{cap:[],coord:[],gov:[],adopt:[],embed:[],trust:[],govDebt:[],control:[],useCases:[],scaleCap:[],state:[]}};
+ function step(shockTrust){
+  S.t++;
+  S.cap+=P.rCap*P.Lcap*(1-S.cap)+0.012*S.coord*(1-S.cap)+0.008*S.trust*(1-S.cap)+0.006*S.adopt*(1-S.cap)-0.010*S.cap;
+  S.coord+=P.rCoord*P.Lcoord*(1-S.coord)-0.006*S.coord;
+  S.gov+=P.rGov*P.Lgov*(1-S.gov)-0.006*S.gov;
+  S.cap=clamp(S.cap,0,1);S.coord=clamp(S.coord,0,1);S.gov=clamp(S.gov,0,1);
+  S.scaleCap=S.cap*S.coord;
+  let adoptTarget=0.10+0.50*S.scaleCap+0.40*P.Ltool+0.30*P.Ltool*S.cap+0.10*S.trust;
+  adoptTarget*=(0.6+0.4*S.trust); adoptTarget=clamp(adoptTarget,0,1);
+  S.adopt+=P.rAdopt*(adoptTarget-S.adopt);
+  if(shockTrust)S.trust=Math.max(0.02,S.trust-shockTrust);
+  S.govCap=1.15*S.gov*(0.5+0.5*S.cap)*(0.5+0.5*P.Laug);
+  S.control=clamp(S.govCap/(0.10+S.adopt),0,1.5);
+  const embedTarget=S.scaleCap*clamp(S.control,0,1)*(0.6+0.4*S.trust);
+  S.embed+=P.rEmbed*(embedTarget-S.embed);S.embed=clamp(S.embed,0,1);
+  S.govDebt+=0.03*Math.max(0,S.adopt-S.govCap)-0.03*S.gov*S.govDebt;S.govDebt=clamp(S.govDebt,0,2);
+  S.trust+=0.045*S.embed*S.gov-0.030*S.govDebt+0.020*(P.Laug-0.5)-0.004;S.trust=clamp(S.trust,0.02,0.98);
+  S.useCases=clamp(0.15+0.7*S.adopt+0.3*P.Ltool,0,1);
+  let raw;
+  if(S.adopt>0.45&&S.control<0.60&&S.embed<0.40)raw='SHADOW_AI';
+  else if(S.embed>0.40&&S.control>=0.70&&S.cap>0.40&&S.coord>0.40)raw='SUSTAINED_INTEGRATION';
+  else raw='PILOT_PURGATORY';
+  if(raw===S._rawState)S._stateAge++;else{S._rawState=raw;S._stateAge=1;}
+  if(S._stateAge>=P.confirmMonths)S.state=raw;
+  for(const k in S.hist)S.hist[k].push(S[k]);
+  return S;
+ }
+ function run(m,sh){sh=sh||{};for(let i=1;i<=m;i++)step(sh[i]||0);return S;}
+ return {S,step,run,P};
+}
+
+/* ===================== VIEW ===================== */
+const $=id=>document.getElementById(id);
+const COL={sustain:'#4fae7f',shadow:'#d1554e',purg:'#9aa7b0',gold:'#c9a24b',parch:'#e9e4d6',line:'#274357',muted:'#6f8494',blue:'#7fb0d0'};
+const stateName={PILOT_PURGATORY:'PILOT PURGATORY',SUSTAINED_INTEGRATION:'SUSTAINED INTEGRATION',SHADOW_AI:'SHADOW / ALIENATED AI'};
+const stateColor=s=>s==='SUSTAINED_INTEGRATION'?COL.sustain:s==='SHADOW_AI'?COL.shadow:COL.purg;
+let MODEL=null,FRAME=H-1,PLAYING=false,MC=null,timer=null;
+function cfg(){return{Lcap:+$('cap').value,Lcoord:+$('coord').value,Lgov:+$('gov').value,Ltool:+$('tool').value,Laug:+$('aug').value};}
+function labels(){$('v_cap').textContent=(+$('cap').value).toFixed(2);$('v_coord').textContent=(+$('coord').value).toFixed(2);
+ $('v_gov').textContent=(+$('gov').value).toFixed(2);$('v_tool').textContent=(+$('tool').value).toFixed(2);
+ $('v_aug').textContent=(+$('aug').value).toFixed(2);$('v_syr').textContent=$('syr').value;$('v_smag').textContent=(+$('smag').value).toFixed(2);
+ $('hshock').textContent=(+$('syr').value>0?('yr'+$('syr').value+' · '+(+$('smag').value).toFixed(2)):'none');}
+const YRS=H/12;
+const DPR=Math.min(window.devicePixelRatio||1,2);
+function prep(cv){const cssW=cv.clientWidth||(+cv.getAttribute('width'))||300,aw=+cv.getAttribute('width'),ah=+cv.getAttribute('height');const cssH=Math.max(1,Math.round(cssW*(ah/aw)));cv.style.height=cssH+'px';const bw=Math.round(cssW*DPR),bh=Math.round(cssH*DPR);if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh;}const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);cv._W=cssW;cv._H=cssH;return c;}
+function lineChart(cv,series,opts){const c=prep(cv),W=cv._W,Hh=cv._H,pad=30,bot=18,top=8;c.clearRect(0,0,W,Hh);
+ const lo=opts.min,hi=opts.max,n=series[0].data.length,X=i=>pad+(W-pad-8)*i/(n-1),Y=v=>Hh-bot-(Hh-bot-top)*(v-lo)/(hi-lo);
+ c.font='11px ui-monospace,monospace';for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,y=Y(v);c.strokeStyle='#213a4d';c.lineWidth=1;c.beginPath();c.moveTo(pad,y);c.lineTo(W-6,y);c.stroke();c.fillStyle=COL.muted;c.fillText(opts.fmt?opts.fmt(v):v.toFixed(1),3,y+3);}
+ if(opts.shockFrame!=null){const x=X(opts.shockFrame);c.strokeStyle=COL.muted;c.setLineDash([3,3]);c.beginPath();c.moveTo(x,top);c.lineTo(x,Hh-bot);c.stroke();c.setLineDash([]);}
+ const _up=opts.upto!=null?opts.upto:n-1;series.forEach(s=>{c.strokeStyle=s.color;c.lineWidth=s.w||2;c.beginPath();for(let i=0;i<=_up;i++){const x=X(i),y=Y(s.data[i]);i?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();});
+ if(opts.nowFrame!=null){const x=X(opts.nowFrame);c.strokeStyle=COL.parch;c.lineWidth=1.2;c.beginPath();c.moveTo(x,top);c.lineTo(x,Hh-bot);c.stroke();}
+ c.fillStyle=COL.muted;c.font='11px ui-monospace,monospace';for(let y=0;y<=YRS;y+=5){const i=Math.min(n-1,y*12);c.fillText(y+'y',X(i)-6,Hh-4);}}
+
+/* wheel */
+const NODES={D1:[180,42],D2:[288,104],D4:[288,220],D6:[180,284],D5:[72,220],D3:[72,104],D7:[180,162]};
+const EDGES=[['D1','D4','net_cap'],['D1','D6','net_adopt'],['D1','D3','net_nar'],['D5','D1','spatial'],['D3','D6','nar_adopt'],['D3','D2','nar_attr'],['D2','D6','attr_agent'],['D4','D2','stock_attr'],['D4','D3','debt_trust'],['D6','D4','agent_stock'],['D5','D4','lag']];
+function initWheel(){const svg=$('wheel');let s='';
+ for(const k of ['D1','D2','D3','D4','D5','D6']){const[a,b]=[NODES.D7,NODES[k]];s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${COL.gold}" stroke-width="1" stroke-dasharray="2 3" stroke-opacity="0.22"/>`;}
+ EDGES.forEach((e,i)=>{const[a,b]=[NODES[e[0]],NODES[e[1]]];s+=`<line id="e${i}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${COL.line}" stroke-width="1.5" stroke-opacity="0.25" stroke-linecap="round"/>`;});
+ for(const k in NODES){const[x,y]=NODES[k];const c=k==='D7'?'#1d3a52':'#1a3040',st=k==='D7'?COL.gold:COL.line;
+   s+=`<circle cx="${x}" cy="${y}" r="${k==='D7'?27:23}" fill="${c}" stroke="${st}" stroke-width="1.6"/>`;
+   s+=`<text x="${x}" y="${y+5}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="15" font-weight="700" fill="${k==='D7'?COL.gold:COL.parch}">${k}</text>`;}
+ svg.innerHTML=s;}
+function couplingAct(f){const h=MODEL.S.hist,aug=+$('aug').value;const cap=h.cap[f],coord=h.coord[f],adopt=h.adopt[f],embed=h.embed[f],ctrl=Math.min(h.control[f],1),debt=h.govDebt[f];
+ return {net_cap:coord*(1-cap),net_adopt:coord*adopt,net_nar:coord*0.8,spatial:coord,nar_adopt:aug*adopt,nar_attr:(1-ctrl),attr_agent:ctrl,stock_attr:embed,debt_trust:Math.min(debt,1),agent_stock:adopt*(1-cap),lag:clamp(adopt-embed,0,1)};}
+function drawWheel(f){const A=couplingAct(f);EDGES.forEach((e,i)=>{const v=clamp(A[e[2]]||0,0,1),el=$('e'+i);if(!el)return;el.setAttribute('stroke',v>0.28?COL.gold:COL.line);el.setAttribute('stroke-opacity',(0.18+0.8*v).toFixed(2));el.setAttribute('stroke-width',(1.2+3*v).toFixed(2));});}
+
+/* CLD — readable node names */
+const CN={A:[230,42,'Adoption'],C:[74,72,'Capability'],K:[74,196,'Coordination'],E:[386,80,'Embedded'],G:[386,196,'Governance'],T:[230,206,'Trust'],D:[230,128,'Governance debt']};
+const CE=[['C','A','+','R1'],['A','C','+','R1'],['A','E','+','R2'],['K','E','+','R2'],['E','T','+','R2'],['T','A','+','R2'],['A','D','+','R3'],['D','E','−','B1'],['G','D','−','B1'],['D','T','−','R3']];
+function initCLD(){const svg=$('cld');let s='';
+ s+=`<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="${COL.muted}"/></marker><marker id="arG" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="${COL.sustain}"/></marker><marker id="arR" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="${COL.shadow}"/></marker></defs>`;
+ CE.forEach((e,i)=>{const[a,b]=[CN[e[0]],CN[e[1]]];const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+   const x1=a[0]+ux*30,y1=a[1]+uy*16,x2=b[0]-ux*34,y2=b[1]-uy*18;
+   const off=15,ppx=uy,ppy=-ux,cx=(x1+x2)/2+ppx*off,cy=(y1+y2)/2+ppy*off,mx=0.25*x1+0.5*cx+0.25*x2,my=0.25*y1+0.5*cy+0.25*y2;
+   s+=`<path id="c${i}" d="M${x1.toFixed(1)},${y1.toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}" fill="none" stroke="${COL.line}" stroke-width="1.6" stroke-opacity="0.4" stroke-linecap="round" marker-end="url(#ar)"/>`;
+   s+=`<text id="cp${i}" x="${mx}" y="${my+4}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="15" font-weight="700" fill="${COL.muted}">${e[2]}</text>`;});
+ for(const k in CN){const[x,y,lab]=CN[k];const w=lab.length>10?78:60;s+=`<rect x="${x-w/2}" y="${y-14}" width="${w}" height="28" rx="6" fill="#16303f" stroke="${COL.line}" stroke-width="1.4"/>`;
+   s+=`<text x="${x}" y="${y+3}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" font-weight="600" fill="${COL.parch}">${lab}</text>`;}
+ svg.innerHTML=s;}
+function loopFiring(f){const h=MODEL.S.hist,p=Math.max(0,f-1);
+ const capRising=h.cap[f]>h.cap[p]+1e-4,trustRising=h.trust[f]>=h.trust[p],debtRising=h.govDebt[f]>h.govDebt[p]+1e-4;
+ return {R1:{on:capRising&&h.embed[f]>0.1,vic:false},R2:{on:h.embed[f]>0.15,vic:!trustRising&&h.trust[f]<0.5},B1:{on:h.gov[f]>0.35,vic:false},R3:{on:debtRising||h.control[f]<0.5,vic:h.control[f]<0.5}};}
+function drawCLD(f){const L=loopFiring(f);const col=lp=>{const s=L[lp];if(!s.on)return[COL.line,'url(#ar)',0.35];return s.vic?[COL.shadow,'url(#arR)',0.95]:[COL.sustain,'url(#arG)',0.95];};
+ CE.forEach((e,i)=>{const[c,m,o]=col(e[3]);const ln=$('c'+i);ln.setAttribute('stroke',c);ln.setAttribute('marker-end',m);ln.setAttribute('stroke-opacity',o);ln.setAttribute('stroke-width',o>0.9?2.6:1.6);$('cp'+i).setAttribute('fill',o>0.9?c:COL.muted);});
+ [['R1','lp_R1'],['R2','lp_R2'],['B1','lp_B1'],['R3','lp_R3']].forEach(([lp,id])=>{const s=L[lp],el=$(id);if(s.on){el.classList.add('on');const c=s.vic?COL.shadow:(lp==='B1'?COL.blue:COL.sustain);el.style.background=c;el.style.borderColor=c;}else{el.classList.remove('on');el.style.background='';el.style.borderColor='';el.style.color='';}});}
+
+/* basin */
+const BAS={purg:[0.12,0.5,COL.purg],sust:[0.68,0.82,COL.sustain],shad:[0.55,0.22,COL.shadow]};
+const XDOM=0.8,YDOM=1.0;
+function basinXY(cv,x,y){const W=cv._W,Hh=cv._H,pad=30;return [pad+(W-pad-12)*(x/XDOM),Hh-20-(Hh-20-14)*(y/YDOM)];}
+function paintBasins(cv){const c=prep(cv),W=cv._W,Hh=cv._H;c.clearRect(0,0,W,Hh);c.globalCompositeOperation='lighter';
+ for(const k in BAS){const[bx,by,col]=BAS[k];const[px,py]=basinXY(cv,bx,by);const g=c.createRadialGradient(px,py,3,px,py,Math.min(W,Hh)*0.6);g.addColorStop(0,col+'55');g.addColorStop(0.5,col+'20');g.addColorStop(1,col+'00');c.fillStyle=g;c.fillRect(0,0,W,Hh);}
+ c.globalCompositeOperation='source-over';c.strokeStyle='#213a4d';c.lineWidth=1;c.strokeRect(30,8,W-40,Hh-30);
+ c.fillStyle=COL.muted;c.font='10px ui-monospace,monospace';c.fillText('scaling capacity \u2192',34,Hh-6);
+ c.save();c.translate(11,Hh-26);c.rotate(-Math.PI/2);c.fillText('control \u2192',0,0);c.restore();
+ c.font='700 11px ui-monospace,monospace';const lbl=(k,t)=>{const[bx,by,col]=BAS[k];const[px,py]=basinXY(cv,bx,by);c.fillStyle=col;c.textAlign='center';c.fillText(t,px,py-24);c.textAlign='left';};
+ lbl('purg','PURGATORY');lbl('sust','SUSTAINED');lbl('shad','SHADOW');}
+function drawBasin(f){const cv=$('basin');paintBasins(cv);const c=cv.getContext('2d'),h=MODEL.S.hist;if(MC){MC.pts.forEach(p=>{const[qx,qy]=basinXY(cv,p[0],p[1]);c.beginPath();c.arc(qx,qy,2,0,7);c.fillStyle=stateColor(p[2])+'55';c.fill();});}c.lineWidth=2;
+ for(let i=1;i<=f;i++){const[x0,y0]=basinXY(cv,h.scaleCap[i-1],Math.min(h.control[i-1],1));const[x1,y1]=basinXY(cv,h.scaleCap[i],Math.min(h.control[i],1));c.strokeStyle='rgba(233,228,214,'+(0.1+0.5*i/Math.max(f,1)).toFixed(3)+')';c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();}
+ const[hx,hy]=basinXY(cv,h.scaleCap[f],Math.min(h.control[f],1)),col=stateColor(h.state[f]);
+ c.beginPath();c.arc(hx,hy,9,0,7);c.fillStyle=col+'33';c.fill();c.beginPath();c.arc(hx,hy,5,0,7);c.fillStyle=col;c.fill();c.strokeStyle=COL.parch;c.lineWidth=1.5;c.stroke();}
+
+/* Monte Carlo + escape */
+function runMC(){const base=cfg(),N=200,pts=[],emb=[],cnt={PILOT_PURGATORY:0,SUSTAINED_INTEGRATION:0,SHADOW_AI:0},escT=[];
+ for(let s=0;s<N;s++){const r=mulberry32(4000+s*89),m=makeModel(base);let fe=null;for(let i=1;i<=H;i++){let sh=0;if(r()<0.004)sh=0.2+r()*0.3;m.step(sh);if(fe==null&&m.S.state==='SUSTAINED_INTEGRATION')fe=i;}pts.push([m.S.scaleCap,Math.min(m.S.control,1),m.S.state]);emb.push(m.S.embed);cnt[m.S.state]++;if(m.S.state==='SUSTAINED_INTEGRATION'&&fe)escT.push(fe);}
+ const pEsc=cnt.SUSTAINED_INTEGRATION/N;MC={pts,cnt,N,emb,pEsc};drawMC();
+ const pctS=Math.round(pEsc*100)+'%';
+ $('pescape').textContent=pctS;$('pescape').style.color=pEsc>0.5?COL.sustain:pEsc>0.15?COL.gold:COL.muted;$('hescape').textContent=pctS;
+ escT.sort((a,b)=>a-b);$('tescape').textContent=escT.length?((escT[Math.floor(escT.length/2)]/12).toFixed(1)+'y'):'\u2014';$('d7v').textContent=pctS;
+ const pct=k=>Math.round(cnt[k]/N*100);$('mc_purg').textContent=pct('PILOT_PURGATORY')+'%';$('mc_sust').textContent=pct('SUSTAINED_INTEGRATION')+'%';$('mc_shad').textContent=pct('SHADOW_AI')+'%';
+ const seg=(v,col)=>v>0?`<span style="flex:${v};background:${col}">${Math.round(v/N*100)}%</span>`:'';
+ $('mcbars').innerHTML=seg(cnt.PILOT_PURGATORY,COL.purg)+seg(cnt.SUSTAINED_INTEGRATION,COL.sustain)+seg(cnt.SHADOW_AI,COL.shadow);drawSweep();drawMCHist(emb,pEsc);}
+function drawMC(){if(MODEL)drawBasin(FRAME);}
+function drawMCHist(vals,pEsc){const cv=$('mchist'),c=prep(cv),W=cv._W,Hh=cv._H,pad=8,bins=20;c.clearRect(0,0,W,Hh);
+ if(!vals||!vals.length)return;
+ const counts=new Array(bins).fill(0);vals.forEach(v=>{counts[Math.min(bins-1,Math.max(0,Math.floor(v*bins)))]++;});
+ const mxc=Math.max(...counts,1),bw=(W-2*pad)/bins;
+ counts.forEach((ct,i)=>{const hh=(Hh-16)*ct/mxc,x=pad+i*bw,binC=(i+0.5)/bins,col=binC>0.4?COL.sustain:binC>0.2?COL.gold:COL.purg;c.fillStyle=col;c.globalAlpha=0.85;c.fillRect(x,Hh-14-hh,bw-1,hh);c.globalAlpha=1;});
+ const n=vals.length,mean=vals.reduce((a,b)=>a+b,0)/n,sd=Math.sqrt(vals.reduce((a,b)=>a+(b-mean)**2,0)/n),ci=1.96*sd/Math.sqrt(n);
+ const mx=pad+(W-2*pad)*mean;c.strokeStyle=COL.parch;c.lineWidth=1.2;c.setLineDash([2,2]);c.beginPath();c.moveTo(mx,2);c.lineTo(mx,Hh-14);c.stroke();c.setLineDash([]);
+ c.fillStyle=COL.muted;c.font='10px ui-monospace,monospace';c.fillText('0',pad,Hh-3);c.textAlign='right';c.fillText('embedded & governed (final) \u2192 1',W-pad,Hh-3);c.textAlign='left';
+ const ec=pEsc>=0.5?'var(--sustain)':pEsc>=0.2?'var(--gold)':'var(--shadow)';
+ $('mchlab').innerHTML=`n=200 \u00b7 <b style="color:${ec}">escape ${Math.round(pEsc*100)}%</b> \u00b7 mean ${mean.toFixed(2)} \u00b7 95% CI [${(mean-ci).toFixed(2)}\u2013${(mean+ci).toFixed(2)}]`;
+}
+function drawSweep(){const cv=$('sweep'),v=$('sweepvar').value,base=cfg(),key={cap:'Lcap',coord:'Lcoord',gov:'Lgov',tool:'Ltool'}[v];
+ const pts=11,N=36,P=[];for(let k=0;k<pts;k++){const x=k/(pts-1),c2=Object.assign({},base);c2[key]=x;let esc=0;for(let s=0;s<N;s++){const r=mulberry32(9000+s*53+k*7),m=makeModel(c2);for(let i=1;i<=H;i++){let sh=0;if(r()<0.004)sh=0.2+r()*0.3;m.step(sh);}if(m.S.state==='SUSTAINED_INTEGRATION')esc++;}P.push(esc/N);}
+ lineChart(cv,[{data:P,color:COL.sustain,w:2.4}],{min:0,max:1,fmt:t=>Math.round(t*100)+'%'});
+ const c=cv.getContext('2d'),W=cv._W,Hh=cv._H,pad=30,cur=base[key],x=pad+(W-pad-8)*cur;c.strokeStyle=COL.gold;c.lineWidth=1.2;c.setLineDash([2,2]);c.beginPath();c.moveTo(x,8);c.lineTo(x,Hh-18);c.stroke();c.setLineDash([]);}
+
+/* lenses */
+function clr(cv){const c=prep(cv);c.clearRect(0,0,cv._W,cv._H);return c;}
+function drawNet(f){const cv=$('l_net'),c=clr(cv),W=cv._W,Hh=cv._H,h=MODEL.S.hist,coord=h.coord[f],cap=h.cap[f];
+ const N=7,cx=W/2,cy=Hh/2-6,R=Math.min(W,Hh)*0.34,pos=[];for(let i=0;i<N;i++){const a=-Math.PI/2+i*2*Math.PI/N;pos.push([cx+R*Math.cos(a),cy+R*Math.sin(a)]);}
+ for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const op=coord*((i*j)%5===0?1:0.25);if(op<0.06)continue;c.strokeStyle='rgba(201,162,75,'+Math.min(0.7,op).toFixed(2)+')';c.lineWidth=0.6+coord;c.beginPath();c.moveTo(pos[i][0],pos[i][1]);c.lineTo(pos[j][0],pos[j][1]);c.stroke();}
+ pos.forEach(p=>{c.beginPath();c.arc(p[0],p[1],4,0,7);c.fillStyle='rgba(79,174,127,'+(0.3+0.7*cap).toFixed(2)+')';c.fill();c.strokeStyle=COL.parch;c.lineWidth=1;c.stroke();});
+ c.fillStyle=COL.muted;c.font='10px ui-monospace,monospace';c.fillText('connectivity '+(coord*100|0)+'%',6,Hh-5);}
+function drawNar(f){const cv=$('l_nar'),c=clr(cv),W=cv._W,Hh=cv._H,aug=+$('aug').value,y=Hh/2-8;
+ c.fillStyle='#22384a';c.fillRect(12,y,W-24,10);const g=c.createLinearGradient(12,0,W-12,0);g.addColorStop(0,COL.blue);g.addColorStop(1,COL.gold);c.fillStyle=g;c.globalAlpha=0.5;c.fillRect(12,y,W-24,10);c.globalAlpha=1;
+ const nx=12+(W-24)*aug;c.beginPath();c.arc(nx,y+5,7,0,7);c.fillStyle=COL.parch;c.fill();c.strokeStyle='#132534';c.lineWidth=1.4;c.stroke();
+ c.fillStyle=COL.muted;c.font='10px ui-monospace,monospace';c.fillText('automation frame',12,y-6);c.textAlign='right';c.fillText('augmentation frame',W-12,y-6);c.textAlign='left';
+ c.fillStyle=COL.parch;c.font='700 10px ui-monospace,monospace';c.fillText(aug<0.5?'automation-hero narrative':'augmentation-hero narrative',12,Hh-17);
+ c.fillStyle=COL.muted;c.font='9px ui-monospace,monospace';c.fillText('roles contested \u2014 neither is the hero',12,Hh-5);}
+function drawABM(f){const cv=$('l_abm'),c=clr(cv),W=cv._W,Hh=cv._H,h=MODEL.S.hist,p=h.adopt[f];
+ const gauss=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s));c.beginPath();c.moveTo(12,Hh-16);let peak=0;const ys=[];
+ for(let i=0;i<=100;i++){const x=i/100,val=(1-p)*gauss(x,0.25,0.10)+p*gauss(x,0.8,0.10);ys.push(val);peak=Math.max(peak,val);}
+ for(let i=0;i<=100;i++){const x=12+(W-24)*i/100,yv=Hh-16-(Hh-32)*(ys[i]/peak);i?c.lineTo(x,yv):c.moveTo(x,yv);}
+ c.lineTo(W-12,Hh-16);c.closePath();const g=c.createLinearGradient(0,0,W,0);g.addColorStop(0,COL.purg);g.addColorStop(1,COL.sustain);c.fillStyle=g;c.globalAlpha=0.5;c.fill();c.globalAlpha=1;c.strokeStyle=COL.parch;c.lineWidth=1;c.stroke();
+ c.fillStyle=COL.muted;c.font='10px ui-monospace,monospace';c.fillText('stalled',12,Hh-5);c.textAlign='right';c.fillText('confident',W-12,Hh-5);c.textAlign='left';}
+
+/* dimension cards */
+function setDim(id,color){const el=$(id);el.style.borderLeftColor=color;}
+function updateDims(f){const h=MODEL.S.hist,st=h.state[f];
+ const coord=h.coord[f];$('d1v').textContent=(coord*100|0)+'%';$('d1s').textContent=coord<0.4?'FRAGMENTED':coord<0.7?'LINKING':'CONNECTED';setDim('d1',coord<0.4?COL.shadow:coord<0.7?COL.gold:COL.sustain);
+ $('d2v').textContent=stateName[st];$('d2v').style.color=stateColor(st);setDim('d2',stateColor(st));
+ const aug=+$('aug').value;$('d3v').textContent=aug.toFixed(2);$('d3s').textContent=aug<0.5?'efficiency frame':'accountability frame';setDim('d3',COL.gold);
+ const L=loopFiring(f);const on=[];if(L.R1.on)on.push('R1');if(L.R2.on)on.push(L.R2.vic?'R2!':'R2');if(L.B1.on)on.push('B1');if(L.R3.on)on.push('R3');
+ $('d4s').textContent=on.length?on.join(' '):'—';setDim('d4',L.R3.on&&L.R3.vic?COL.shadow:COL.blue);
+ const lag=clamp(h.adopt[f]-h.embed[f],0,1);$('d5v').textContent=lag.toFixed(2);setDim('d5',lag>0.35?COL.shadow:COL.gold);
+ const conf=Math.round(h.adopt[f]*100);$('d6s').textContent='conf '+conf+'% · stalled '+(100-conf)+'%';setDim('d6',COL.gold);
+ setDim('d7',MC?stateColor('SUSTAINED_INTEGRATION'):COL.line);}
+
+/* orchestration */
+function drawAll(f){const h=MODEL.S.hist,st=h.state[f];
+ $('ststate').textContent=stateName[st];$('ststate2').textContent=stateName[st];$('ststate2').style.color=stateColor(st);$('stdot').style.background=stateColor(st);
+ $('scrub').value=f;$('scrubyr').textContent=(f/12).toFixed(1)+'y';
+ lineChart($('ts'),[{data:h.adopt,color:COL.shadow},{data:h.embed,color:COL.sustain},{data:h.control.map(v=>Math.min(v,1)),color:COL.gold},{data:h.cap,color:COL.parch,w:1.3}],{min:0,max:1,fmt:v=>v.toFixed(1),nowFrame:f,upto:f,shockFrame:(+$('syr').value>0)?(+$('syr').value*12):null});
+ drawWheel(f);drawCLD(f);drawBasin(f);drawNet(f);drawNar(f);drawABM(f);updateDims(f);}
+function clearMCui(){MC=null;['pescape','hescape','tescape','d7v','mc_purg','mc_sust','mc_shad'].forEach(i=>{const el=$(i);if(el)el.textContent='\u2014';});$('mcbars').innerHTML='<span style="flex:1;background:#274357;color:#a9b6bf">run Monte Carlo for escape %</span>';$('mchlab').textContent='escape distribution \u2014 press Monte Carlo';[$('mchist'),$('sweep')].forEach(cv=>{if(!cv)return;const cc=cv.getContext('2d');cc.setTransform(1,0,0,1,0,0);cc.clearRect(0,0,cv.width,cv.height);});}
+function recompute(){labels();const syr=+$('syr').value,smag=+$('smag').value,sh={};if(syr>0)sh[syr*12]=smag;MODEL=makeModel(cfg());MODEL.run(H,sh);clearMCui();FRAME=H-1;drawAll(FRAME);drawMC();}
+function play(){if(PLAYING){stop();return;}PLAYING=true;$('playbtn').textContent='❚❚';if(FRAME>=H-1)FRAME=0;timer=setInterval(()=>{FRAME++;if(FRAME>=H-1){FRAME=H-1;drawAll(FRAME);stop();return;}drawAll(FRAME);},30);}
+function stop(){PLAYING=false;$('playbtn').textContent='▶ Run';if(timer)clearInterval(timer);}
+$('presets').addEventListener('click',e=>{const p=e.target.dataset.p;if(!p)return;const s=PRESETS[p];$('cap').value=s.Lcap;$('coord').value=s.Lcoord;$('gov').value=s.Lgov;$('tool').value=s.Ltool;$('aug').value=s.Laug;stop();recompute();runMC();play();});
+['cap','coord','gov','tool','aug','syr','smag'].forEach(i=>$(i).addEventListener('input',()=>{stop();recompute();}));
+$('sweepvar').addEventListener('change',()=>{if(MC)drawSweep();});
+$('scrub').addEventListener('input',e=>{stop();FRAME=+e.target.value;drawAll(FRAME);});
+$('playbtn').addEventListener('click',play);$('mcbtn').addEventListener('click',runMC);
+$('reset').addEventListener('click',()=>{const b=PRESETS.baseline;$('cap').value=b.Lcap;$('coord').value=b.Lcoord;$('gov').value=b.Lgov;$('tool').value=b.Ltool;$('aug').value=b.Laug;$('syr').value=5;$('smag').value=0.3;MC=null;$('mcbars').innerHTML='<span style="flex:1;background:#274357;color:#a9b6bf">run Monte Carlo</span>';['mc_purg','mc_sust','mc_shad'].forEach(i=>$(i).textContent='—');$('pescape').textContent='—';$('hescape').textContent='—';$('tescape').textContent='—';$('d7v').textContent='—';$('mchlab').textContent='escape distribution — press Monte Carlo';{const hc=$('mchist').getContext('2d');hc.clearRect(0,0,$('mchist').width,$('mchist').height);}stop();recompute();FRAME=0;drawAll(0);});
+
+/* ===================== INTERVENTION INTERACTION ANALYSIS (v6-style) ===================== */
+const AN_BASE={Lcap:0.1,Lcoord:0.1,Lgov:0.1,Ltool:0.4,Laug:0.4};
+const LEVNAME={Lcap:'capability',Lcoord:'coordination',Lgov:'governance',Ltool:'tool-buying',Laug:'augmentation'};
+const INTV=[
+ {id:'S1',name:'Procurement / tool-buying push',tier:'SHALLOW · change the count',d:{Ltool:0.5}},
+ {id:'M1',name:'Capability academy',tier:'MEDIUM · reshape the loops',d:{Lcap:0.55}},
+ {id:'M2',name:'Governance rules & audit trails',tier:'MEDIUM · reshape the loops',d:{Lgov:0.55}},
+ {id:'M3',name:'Human-in-the-loop mandate',tier:'MEDIUM · reshape the loops',d:{Lgov:0.2,Laug:0.3}},
+ {id:'D1',name:'Shared data foundations & standards',tier:'DEEP · change the terrain',d:{Lcoord:0.6}},
+ {id:'D2',name:'Augmentation paradigm (human-in-the-loop by default)',tier:'DEEP · change the terrain',d:{Laug:0.4,Lgov:0.1}},
+];
+const IX=Object.fromEntries(INTV.map(v=>[v.id,v]));
+const AN_RELY=0.5, AN_N=60;
+function anCfg(set){const c=Object.assign({},AN_BASE);for(const id of set){const d=IX[id].d;for(const k in d)c[k]=clamp(c[k]+d[k],0,1);}return c;}
+function anRel(set){const c=anCfg(set);let esc=0;const times=[];
+ for(let s=0;s<AN_N;s++){const r=mulberry32(3000+s*67);const m=makeModel(c);let fe=null;
+   for(let i=1;i<=H;i++){let sh=0;if(r()<0.004)sh=0.2+r()*0.3;m.step(sh);if(fe==null&&m.S.state==='SUSTAINED_INTEGRATION')fe=i;}
+   if(m.S.state==='SUSTAINED_INTEGRATION'){esc++;if(fe)times.push(fe);}}
+ times.sort((a,b)=>a-b);return {p:esc/AN_N,times};}
+function anBackbone(sel){if(anRel(sel).p<AN_RELY)return {B:[],shed:sel.slice()};let w=sel.slice();const shed=[];
+ while(w.length){let best=null,bestR=-1;for(const id of w){const R=anRel(w.filter(x=>x!==id)).p;if(R>bestR){bestR=R;best=id;}}
+   if(bestR>=AN_RELY){shed.push(best);w=w.filter(x=>x!==best);}else break;}
+ return {B:w,shed};}
+function renderCatalogue(){let s='',lastTier='';INTV.forEach(v=>{if(v.tier!==lastTier){s+=`<div class="tier">${v.tier}</div>`;lastTier=v.tier;}
+  const dl=Object.entries(v.d).map(([k,val])=>LEVNAME[k]+' +'+val).join(', ');
+  s+=`<label class="ivrow"><input type="checkbox" class="ivchk" value="${v.id}" checked><span><span class="nm">${v.name}</span> <span class="dl">(${dl})</span></span></label>`;});
+ $('anacat').innerHTML=s;}
+function selectedIntv(){return [...document.querySelectorAll('.ivchk:checked')].map(c=>c.value);}
+function fmtY(m){return (m/12).toFixed(1)+'y';}
+function analyse(){const sel=selectedIntv();const R=$('anaresults');
+ if(sel.length===0){R.innerHTML='<span style="color:var(--muted)">No interventions selected.</span>';return;}
+ $('anastat').textContent='Analysing…';
+ setTimeout(()=>{
+  const CAP='font:9px ui-monospace,monospace;color:var(--muted);letter-spacing:.03em';
+  const full=anRel(sel);const {B}=anBackbone(sel);const escapes=full.p>=AN_RELY;
+  const loo={};sel.forEach(id=>loo[id]=anRel(sel.filter(x=>x!==id)).p);
+  const counter=sel.filter(id=>loo[id]>full.p+0.05);
+  const req=escapes?sel.filter(id=>!counter.includes(id)&&loo[id]<0.5):[];
+  const flex=escapes?sel.filter(id=>!counter.includes(id)&&loo[id]>=0.5):[];
+  const t=full.times;let med='\u2014',rng='';if(t.length){med=fmtY(t[Math.floor(t.length/2)]);const p10=t[Math.floor(t.length*0.1)],p90=t[Math.floor(t.length*0.9)];rng=' ('+fmtY(p10)+'\u2013'+fmtY(p90)+')';}
+  const relColor=full.p>=0.5?'var(--sustain)':full.p>=0.2?'var(--gold)':'var(--shadow)';
+  const chip=(name,bg,col,bd)=>`<span class="bbchip" style="background:${bg};color:${col}${bd?';border:1px solid var(--line)':''}">${name}</span>`;
+  const first=id=>IX[id].name.split(' ')[0];
+  let h=`<div style="display:flex;gap:20px;flex-wrap:wrap;align-items:baseline;margin-bottom:10px">
+    <div><div style="${CAP}">ESCAPE RELIABILITY</div><div class="anahead" style="color:${relColor}">${Math.round(full.p*100)}%</div></div>
+    <div><div style="${CAP}">MEDIAN ESCAPE TIME</div><div class="anahead" style="font-size:16px;color:var(--parch)">${med}<span style="font-size:10px;color:var(--muted)">${rng}</span></div></div></div>`;
+  if(escapes){
+   h+=`<div style="${CAP}">REQUIRED \u2014 no substitute; removing any one alone breaks escape</div><div style="margin:2px 0 8px">`;
+   h+= req.length? req.map(id=>chip(IX[id].name,'var(--sustain)','#0e1a24')).join('') : '<span style="color:var(--muted)">none \u2014 no single intervention is individually required</span>';
+   h+='</div>';
+   if(flex.length){h+=`<div style="${CAP}">FLEXIBLE \u2014 individually removable; keep enough of them to escape</div><div style="margin:2px 0 8px">`+flex.map(id=>chip(IX[id].name,'#2a2f18','var(--gold)')).join('')+'</div>';}
+  }
+  if(counter.length){h+=`<div style="${CAP};color:var(--shadow)">COUNTERPRODUCTIVE \u2014 its presence lowers escape; remove it</div><div style="margin:2px 0 8px">`+counter.map(id=>chip(IX[id].name,'#3a1f1c','var(--shadow)')).join('')+'</div>';}
+  h+=`<div style="${CAP}">${escapes?'ONE MINIMAL ESCAPING PLAN \u2014 a smallest combination that escapes (others may exist)':'MINIMAL ESCAPING PLAN'}</div><div style="margin:2px 0 8px">`;
+  h+= escapes? B.map(id=>chip(IX[id].name,'#2b5f47','var(--parch)')).join('') : '<span style="color:var(--shadow)">none \u2014 this selection does not reach reliable escape</span>';
+  h+='</div>';
+  h+=`<div style="${CAP};margin-top:6px">LEAVE-ONE-OUT \u2014 escape reliability if each is removed ON ITS OWN</div>`;
+  h+=`<div class="lg" style="margin:0 0 4px">colour: <span style="color:var(--sustain)">required</span> \u00b7 <span style="color:var(--gold)">flexible</span> \u00b7 <span style="color:var(--shadow)">counterproductive</span>. Each bar removes one at a time \u2014 two items can read the same % yet differ jointly, so read the plan above, not single bars.</div>`;
+  sel.forEach(id=>{const r=loo[id];const isC=counter.includes(id);const tag=isC?'counterprod.':(escapes?(loo[id]<0.5?'required':'flexible'):'');const c=isC?'var(--shadow)':(escapes?(loo[id]<0.5?'var(--sustain)':'var(--gold)'):'var(--muted)');
+    h+=`<div class="loobar"><span class="lb">\u2212${IX[id].name}</span><span class="track"><span class="fill" style="width:${Math.round(r*100)}%;background:${c}"></span></span><span class="pc">${Math.round(r*100)}%</span><span class="lootag" style="color:${c}">${tag}</span></div>`;});
+  h+=`<div style="font:10px/1.5 ui-monospace,monospace;color:var(--parch-dim);margin-top:8px;border-left:2px solid var(--gold-dim);padding-left:8px">`;
+  h+=`This selection reaches sustained integration ${Math.round(full.p*100)}% of the time. `;
+  if(counter.length)h+=`<span style="color:var(--shadow)"><b>${counter.map(first).join(', ')}</b> ${counter.length>1?'are':'is'} counterproductive \u2014 removing ${counter.length>1?'them':'it'} raises escape.</span> `;
+  if(escapes){
+   if(req.length)h+=`<b>${req.map(first).join(', ')}</b> ${req.length>1?'have':'has'} no substitute \u2014 removing ${req.length>1?'any one':'it'} on its own breaks escape. `;
+   if(flex.length)h+=`<b>${flex.map(first).join(', ')}</b> ${flex.length>1?'are':'is'} flexible \u2014 any one can be removed, but not all; keep enough to escape. `;
+   h+=`One minimal plan is <b>${B.map(first).join(', ')}</b>. `;
+   const extra=req.filter(id=>!B.includes(id));
+   if(extra.length)h+=`<span style="color:var(--gold)">${extra.map(first).join(', ')} ${extra.length>1?'are':'is'} required in the full selection but ${extra.length>1?'sit':'sits'} outside this minimal plan \u2014 the role is covered once the other interventions are also removed (interventions substitute for one another).</span>`;
+  } else {
+   h+=`No subset of the selected interventions reaches reliable escape \u2014 they are individually insufficient and would need to be combined differently.`;
+  }
+  h+='</div>';
+  R.innerHTML=h;$('anastat').textContent='';
+ },20);}
+$('anabtn').addEventListener('click',analyse);
+renderCatalogue();
+
+let _rz;addEventListener('resize',()=>{clearTimeout(_rz);_rz=setTimeout(()=>{if(!MODEL)return;drawAll(FRAME);if(MC){drawMC();drawSweep();drawMCHist(MC.emb,MC.pEsc);}},160);});
+initWheel();initCLD();recompute();FRAME=0;drawAll(0);
+</script>
+<div style="position:fixed;right:14px;bottom:12px;z-index:99;font:600 12px ui-monospace,monospace;letter-spacing:1.5px;color:#E6AB5E;background:rgba(10,16,14,.85);border:1px solid rgba(201,150,54,.5);padding:6px 10px;border-radius:6px">DEMONSTRATION — ILLUSTRATIVE VALUES</div></body>
+</html>
