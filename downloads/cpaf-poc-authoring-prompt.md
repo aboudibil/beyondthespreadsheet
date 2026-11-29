@@ -18,7 +18,7 @@ The AI proposes; **you decide**. The AI stops after every step and waits for you
 
 **Quick path (how the existing PoCs were actually made).** Upload the kit files and a finished PoC (for example, the AI in public administration PoC, v2.1), write your policy in one paragraph (or pick one of the practice policies in the kit), and ask:
 
-> First, tell me which of the attached files you can read, whether you can search the web, and whether you can create a Word or PDF file. Then do the same for my policy: ⟨POLICY⟩. Use the attached PoC as the template for structure, tone and level of claim. Search the web for the theory and evidence specific to my policy, and use any sources I attached. Re-derive every mechanism for my policy; do not copy the template's content or its structure of states. List every reference you use so I can check it. Give me the full PoC as a document file I can download (Word, or PDF if Word is not possible).
+> First, tell me which of the attached files you can read, whether you can search the web, and whether you can create a Word or PDF file. Then do the same for my policy: ⟨POLICY⟩. Use the attached PoC as the template for structure, tone and level of claim. Search the web for the theory and evidence specific to my policy, and use any sources I attached. Re-derive every mechanism for my policy; do not copy the template's content or its structure of states. List every reference you use so I can check it. Show your analysis and the full PoC in your reply, then also give me the same full PoC as a document file I can download (Word, or PDF if Word is not possible).
 
 This replaces steps 1–4. **Steps 5–8 remain compulsory** before the PoC is dated: in the worked example, the checks that came late are exactly what changed the document between version 1 and version 2.
 
@@ -48,12 +48,13 @@ Do not move to the next step until the analyst says so. If the analyst takes the
 
 If you cannot read the example PoC or the Foundations Companion, or cannot search the web, say so plainly and stop until the analyst responds. Do not proceed as if a missing file were present.
 
-**Deliver the PoC.**
+**Show your work in the chat, then deliver the file.** The analyst must be able to follow and correct your reasoning, so the chat is the working space and the file is the final copy.
 
-- **If you can create files:** put the **full** PoC in a Word document (.docx), or a PDF if Word is not possible. Do not shorten, condense or summarise it in the file; the file must contain everything you would write in the reply.
-- **If you cannot create files:** say so, and give the full text in your reply, in sections the analyst can paste into a document.
-- **Figures:** draw real figures when you can. If you cannot draw a figure, describe it in one sentence. Never leave a figure caption without a figure.
-- **Keep the document clean.** Remarks addressed to the analyst (your assessment, next steps, what you could not do) go in your chat reply, not inside the PoC.
+1. **In the chat, show your analysis as you go.** For each part (the situation, each of the seven lenses, the couplings, the stable states, the binding constraint, the loops), give in a few lines: the evidence you found, the mechanism you propose and why, and what you are unsure of. Mark clearly what is supported by a source and what is your hypothesis.
+2. **In the chat, give the full PoC text.** Do not replace it with a summary or a link to the file.
+3. **Then deliver the same PoC as a file.** If you can create files, provide a Word document (.docx), or a PDF if Word is not possible. The file must contain the **full** PoC, identical in content to the chat version: do not shorten, condense or summarise it. If you cannot create files, say so; the chat version is then the analyst's copy to paste into a document.
+4. **Figures:** draw real figures in the file when you can. If you cannot draw a figure, describe it in one sentence. Never leave a figure caption without a figure.
+5. **Keep the document clean.** Your working notes, your assessment and the next steps belong in the chat, around the PoC, not inside the PoC itself.
 
 ---
 

@@ -22,7 +22,7 @@ The fourth file is the rulebook the AI follows. **Upload it; you do not need to 
 ## Step 3 — Copy this message, replace the bracket, and send
 
 ```
-First, tell me which of the attached files you can read, whether you can search the web, and whether you can create a Word or PDF file. Then do the same for my policy: [WRITE YOUR POLICY HERE IN ONE PARAGRAPH]. Use the attached PoC as the template for structure, tone and level of claim. Search the web for the theory and evidence specific to my policy, and use any sources I attached. Re-derive every mechanism for my policy; do not copy the template's content or its structure of states. List every reference you use so I can check it. Give me the full PoC as a document file I can download (Word, or PDF if Word is not possible).
+First, tell me which of the attached files you can read, whether you can search the web, and whether you can create a Word or PDF file. Then do the same for my policy: [WRITE YOUR POLICY HERE IN ONE PARAGRAPH]. Use the attached PoC as the template for structure, tone and level of claim. Search the web for the theory and evidence specific to my policy, and use any sources I attached. Re-derive every mechanism for my policy; do not copy the template's content or its structure of states. List every reference you use so I can check it. Show your analysis and the full PoC in your reply, then also give me the same full PoC as a document file I can download (Word, or PDF if Word is not possible).
 ```
 
 **Your policy paragraph** (4–6 sentences): what the policy aims to do, what has been tried, where it stands today, who delivers it, and what the debate is about. Not ready with your own? Copy one from `5_Practice_policies.md`.
@@ -34,7 +34,7 @@ First, tell me which of the attached files you can read, whether you can search 
 ## When the AI answers
 
 - **Its first lines** should list the four files it can read. If one is missing, upload it again or use another assistant.
-- **You get a first draft** (steps 1 to 4 of the method). It is not finished.
+- **You see the AI's reasoning and the full first draft in the chat**, lens by lens, so you can follow it and correct it there. **Then you get the same draft as a file** (if the AI can create files). It is a first draft (steps 1 to 4 of the method), not a finished PoC.
 - **Then the part only you can do** (steps 5 to 8): correct it from your own expertise, open every reference at its source, ask someone who did not write it to challenge it, and check that it judges no government. The rulebook lists these steps; you can ask the AI to walk you through them one by one: *"Now take me through step 5."*
 - **Compare** your draft with `6_Practice_example_first_draft_rural_teachers.pdf`, an unedited first draft with the problems that still had to be fixed.
 
