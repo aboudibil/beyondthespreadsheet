@@ -1,0 +1,61 @@
+<!-- Source of the four dark figures (method_d4core, method_coupled_core, concept_dimensions, method_patterns). Render each <svg> at 2x with a headless browser; fonts: EB Garamond + IBM Plex Mono (OFL). -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:G;src:url(fonts/g400.woff2)}@font-face{font-family:G;font-weight:500;src:url(g500.woff2)}
+@font-face{font-family:G;font-style:italic;src:url(g400i.woff2)}
+@font-face{font-family:M;src:url(mono.ttf)}@font-face{font-family:M;font-weight:700;src:url(monob.ttf)}
+body{margin:0;background:#16221B}svg{display:block}
+.id{font:700 13px M;fill:#E6AB5E;letter-spacing:1px}
+.t{font:500 21px G;fill:#F2ECDD}
+.s{font:400 13.5px G;fill:#9DB0AC}
+.ct{font:500 24px G;fill:#0E1613}.cs{font:italic 15px G;fill:#2a2110}
+.hair{stroke:rgba(243,236,221,.10);stroke-width:1.2}
+.lk{stroke:rgba(199,146,54,.55);stroke-width:1.6}
+</style></head><body><div id="out"></div><script>
+const W={bg:'#16221B',node:'#0E1613',edge:'#C79236',gold:'#C79236',gold2:'#E6AB5E',cream:'#F2ECDD',muted:'#9DB0AC',green:'#6fbf8e',red:'#D9705B'};
+function node(x,y,w,h,id,t,s){return `<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="9" fill="${W.node}" stroke="rgba(199,146,54,.75)" stroke-width="1.4"/>
+<text class="id" x="${x}" y="${y-(s?14:6)}" text-anchor="middle">${id}</text>
+<text class="t" x="${x}" y="${y+(s?7:16)}" text-anchor="middle">${t}</text>${s?`<text class="s" x="${x}" y="${y+26}" text-anchor="middle">${s}</text>`:''}`}
+function svg(w,h,inner,name){return `<svg id="${name}" xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="${W.bg}"/>${inner}</svg>`}
+const arrow=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="${W.gold2}" stroke-width="1.6"/></marker></defs>`;
+let out='';
+// 1 method_d4core 980x600
+{let n=[['D1','Networks','sets delivery into the loops',490,90],['D2','Attractors','the states the stocks settle into',672,195],['D3','Narrative','gates which flows run',672,405],['D5','Geography','scales the flow rates',490,510],['D6','Agents','feed the aggregate stocks',308,405],['D7','Uncertainty','wraps the whole run',308,195]];
+let g=arrow;
+g+=`<line class="hair" x1="390" y1="228" x2="394" y2="252"/><line class="hair" x1="590" y1="228" x2="586" y2="252"/><line class="hair" x1="390" y1="372" x2="394" y2="348"/><line class="hair" x1="590" y1="372" x2="586" y2="348"/>`;
+g+=`<line class="lk" x1="490" y1="124" x2="490" y2="244" marker-end="url(#ah)"/><line class="lk" x1="490" y1="476" x2="490" y2="356" marker-end="url(#ah)"/>`;
+n.forEach(a=>g+=node(a[3],a[4],188,66,a[0],a[1],a[2]));
+g+=`<rect x="360" y="252" width="260" height="96" rx="14" fill="${W.gold}"/><text class="ct" x="490" y="292" text-anchor="middle">D4 · System dynamics</text><text class="cs" x="490" y="318" text-anchor="middle">the stocks &amp; loops — the engine</text>`;
+out+=svg(980,600,g,'method_d4core');}
+// 2 method_coupled_core 900x600 (hexagon, D4 centre)
+{let P={D1:[450,96],D2:[628,198],D3:[628,402],D5:[450,505],D6:[272,402],D7:[272,198]};let names={D1:'Networks',D2:'Attractors',D3:'Narrative',D5:'Geography',D6:'Agents',D7:'Uncertainty'};
+let k=Object.keys(P),g='';for(let i=0;i<k.length;i++)for(let j=i+1;j<k.length;j++)g+=`<line class="hair" x1="${P[k[i]][0]}" y1="${P[k[i]][1]}" x2="${P[k[j]][0]}" y2="${P[k[j]][1]}"/>`;
+k.forEach(id=>g+=`<line class="lk" x1="450" y1="300" x2="${P[id][0]}" y2="${P[id][1]}"/>`);
+k.forEach(id=>g+=node(P[id][0],P[id][1],128,54,id,names[id]));
+g+=`<rect x="326" y="262" width="248" height="76" rx="12" fill="${W.gold}"/><text class="ct" x="450" y="296" text-anchor="middle">D4 · System dynamics</text><text class="cs" x="450" y="320" text-anchor="middle">the engine at the core</text>`;
+out+=svg(900,600,g,'method_coupled_core');}
+// 3 concept_dimensions 900x520 (heptagon around CPAF)
+{let ids=['D1','D2','D3','D4','D5','D6','D7'],names=['Networks','Attractors','Narrative','Feedback','Geography','Agents','Uncertainty'];
+let cx=450,cy=262,R=195,P=ids.map((_,i)=>{let a=-Math.PI/2+i*2*Math.PI/7;return[cx+R*1.02*Math.cos(a),cy+R*0.93*Math.sin(a)]});
+let g='';for(let i=0;i<7;i++)for(let j=i+1;j<7;j++)g+=`<line class="hair" x1="${P[i][0]}" y1="${P[i][1]}" x2="${P[j][0]}" y2="${P[j][1]}"/>`;
+P.forEach(p=>g+=`<line class="lk" x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}"/>`);
+P.forEach((p,i)=>g+=node(p[0],p[1],136,52,ids[i],names[i]));
+g+=`<circle cx="${cx}" cy="${cy}" r="46" fill="${W.gold}"/><text class="ct" x="${cx}" y="${cy+4}" text-anchor="middle">CPAF</text><text x="${cx}" y="${cy+22}" text-anchor="middle" style="font:12px M;fill:#2a2110">runtime</text>`;
+out+=svg(900,520,g,'concept_dimensions');}
+// 4 method_patterns 1085x360
+{let g=arrow;
+g+=`<text x="40" y="34" style="font:500 22px G;fill:${W.cream}">Pattern 1 — the trap</text><text x="40" y="54" class="s" style="font-size:14px">a low state that self-reinforces; it flips only with a push past a tipping point</text>`;
+g+=`<path d="M70 120 C110 230 140 252 165 250 C200 248 230 200 255 150 C280 200 310 250 350 255 C390 258 415 210 440 150" fill="none" stroke="${W.cream}" stroke-opacity=".75" stroke-width="2.2"/>`;
+g+=`<line x1="173" y1="244" x2="246" y2="157" stroke="${W.gold2}" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah)"/><text x="196" y="196" text-anchor="end" style="font:italic 15px G;fill:${W.gold2}">the push</text>`;
+g+=`<circle cx="255" cy="150" r="8" fill="none" stroke="${W.gold2}" stroke-width="2"/><text x="255" y="128" text-anchor="middle" style="font:12px M;letter-spacing:1px;fill:${W.gold2}">TIPPING POINT</text>`;
+g+=`<circle cx="165" cy="250" r="9" fill="${W.red}"/><text x="165" y="285" text-anchor="middle" style="font:12px M;letter-spacing:1px;fill:${W.red}">TRAP</text>`;
+g+=`<circle cx="350" cy="255" r="9" fill="${W.green}"/><text x="350" y="290" text-anchor="middle" style="font:12px M;letter-spacing:1px;fill:${W.green}">GROWTH</text>`;
+g+=`<text x="40" y="330" class="s" style="font-size:14px">Once flipped, it holds — hysteresis. Escaping needs a threshold, not a nudge.</text>`;
+g+=`<text x="540" y="34" style="font:500 22px G;fill:${W.cream}">Pattern 2 — the inter-entity network</text><text x="540" y="54" class="s" style="font-size:14px">outcomes depend on the links between entities, not any one of them</text>`;
+const box=(x,y,w,h,t,s,hl)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${W.node}" stroke="${hl?W.green:'rgba(199,146,54,.75)'}" stroke-width="1.4"/><text class="t" x="${x+w/2}" y="${y+h/2-2}" text-anchor="middle" style="font-size:19px">${t}</text><text class="s" x="${x+w/2}" y="${y+h/2+18}" text-anchor="middle" style="font-size:13px">${s}</text>`;
+g+=box(540,100,200,58,'Lever A','e.g. a co-op / community')+box(540,210,200,58,'Lever B','e.g. a market channel')+box(900,156,150,58,'Escape','the grip breaks',1);
+g+=`<line class="lk" x1="740" y1="129" x2="808" y2="170" marker-end="url(#ah)"/><line class="lk" x1="740" y1="239" x2="808" y2="198" marker-end="url(#ah)"/><line class="lk" x1="874" y1="185" x2="897" y2="185" marker-end="url(#ah)"/>`;
+g+=`<circle cx="840" cy="185" r="33" fill="${W.gold}"/><text x="840" y="192" text-anchor="middle" style="font:700 18px M;fill:${W.node}">AND</text>`;
+g+=`<text x="540" y="330" class="s" style="font-size:14px">Either lever alone barely moves it. Both together break the grip — an AND-gate.</text>`;
+out+=svg(1085,360,g,'method_patterns');}
+document.getElementById('out').innerHTML=out;
+</script></body></html>
