@@ -21,6 +21,19 @@
       "document": "/downloads/ai-public-administration-poc.pdf",
       "download": "/downloads/ai-public-administration-poc.pdf",
       "published": true
+    },
+    {
+      "name": "Retaining Teachers in Rural Schools",
+      "question": "An AI's unfinished first draft, made with the free kit. Practise steps 5 to 8 on it; do not cite it.",
+      "domain": "Education",
+      "pattern": "Practice · first draft",
+      "approach": "Made with the kit and its first message, in one pass",
+      "theory": "Not yet checked: every source and claim still to verify",
+      "document": "/downloads/practice-first-draft-rural-teachers.pdf",
+      "download": "/downloads/practice-first-draft-rural-teachers.pdf",
+      "status": "Not verified",
+      "statusClass": "st-next",
+      "published": true
     }
   ]
 }
