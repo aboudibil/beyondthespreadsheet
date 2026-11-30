@@ -10,6 +10,17 @@
       "document": "/downloads/consultocracy-seven-lenses-analysis.pdf",
       "download": "/downloads/consultocracy-seven-lenses-analysis.pdf",
       "published": true
+    },
+    {
+      "name": "AI in Public Administration",
+      "question": "Why do so many public-sector AI pilots never scale?",
+      "domain": "Public administration",
+      "pattern": "Trap · AND-gate",
+      "approach": "Seven lenses on one situation; three attractors and the capability–coordination AND-gate",
+      "theory": "Attractors · automation–augmentation · network governance",
+      "document": "/downloads/ai-public-administration-poc.pdf",
+      "download": "/downloads/ai-public-administration-poc.pdf",
+      "published": true
     }
   ]
 }
