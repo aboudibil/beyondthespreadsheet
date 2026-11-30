@@ -1,6 +1,6 @@
-<!-- Source of the four dark figures (method_d4core, method_coupled_core, concept_dimensions, method_patterns). Render each <svg> at 2x with a headless browser; fonts: EB Garamond + IBM Plex Mono (OFL). -->
+<!-- Source of the site figures (method_d4core, method_coupled_core, concept_dimensions, pattern_trap, pattern_andgate). Render each <svg> at 2x with a headless browser; fonts: EB Garamond + IBM Plex Mono (OFL). -->
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:G;src:url(fonts/g400.woff2)}@font-face{font-family:G;font-weight:500;src:url(g500.woff2)}
+@font-face{font-family:G;src:url(g400.woff2)}@font-face{font-family:G;font-weight:500;src:url(g500.woff2)}
 @font-face{font-family:G;font-style:italic;src:url(g400i.woff2)}
 @font-face{font-family:M;src:url(mono.ttf)}@font-face{font-family:M;font-weight:700;src:url(monob.ttf)}
 body{margin:0;background:#16221B}svg{display:block}
@@ -41,21 +41,29 @@ P.forEach(p=>g+=`<line class="lk" x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}
 P.forEach((p,i)=>g+=node(p[0],p[1],136,52,ids[i],names[i]));
 g+=`<circle cx="${cx}" cy="${cy}" r="46" fill="${W.gold}"/><text class="ct" x="${cx}" y="${cy+4}" text-anchor="middle">CPAF</text><text x="${cx}" y="${cy+22}" text-anchor="middle" style="font:12px M;fill:#2a2110">runtime</text>`;
 out+=svg(900,520,g,'concept_dimensions');}
-// 4 method_patterns 1085x360
+// 4a pattern_trap 760x400 — angular terrain, no rounded humps
 {let g=arrow;
-g+=`<text x="40" y="34" style="font:500 22px G;fill:${W.cream}">Pattern 1 — the trap</text><text x="40" y="54" class="s" style="font-size:14px">a low state that self-reinforces; it flips only with a push past a tipping point</text>`;
-g+=`<path d="M70 120 C110 230 140 252 165 250 C200 248 230 200 255 150 C280 200 310 250 350 255 C390 258 415 210 440 150" fill="none" stroke="${W.cream}" stroke-opacity=".75" stroke-width="2.2"/>`;
-g+=`<line x1="173" y1="244" x2="246" y2="157" stroke="${W.gold2}" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah)"/><text x="196" y="196" text-anchor="end" style="font:italic 15px G;fill:${W.gold2}">the push</text>`;
-g+=`<circle cx="255" cy="150" r="8" fill="none" stroke="${W.gold2}" stroke-width="2"/><text x="255" y="128" text-anchor="middle" style="font:12px M;letter-spacing:1px;fill:${W.gold2}">TIPPING POINT</text>`;
-g+=`<circle cx="165" cy="250" r="9" fill="${W.red}"/><text x="165" y="285" text-anchor="middle" style="font:12px M;letter-spacing:1px;fill:${W.red}">TRAP</text>`;
-g+=`<circle cx="350" cy="255" r="9" fill="${W.green}"/><text x="350" y="290" text-anchor="middle" style="font:12px M;letter-spacing:1px;fill:${W.green}">GROWTH</text>`;
-g+=`<text x="40" y="330" class="s" style="font-size:14px">Once flipped, it holds — hysteresis. Escaping needs a threshold, not a nudge.</text>`;
-g+=`<text x="540" y="34" style="font:500 22px G;fill:${W.cream}">Pattern 2 — the inter-entity network</text><text x="540" y="54" class="s" style="font-size:14px">outcomes depend on the links between entities, not any one of them</text>`;
-const box=(x,y,w,h,t,s,hl)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${W.node}" stroke="${hl?W.green:'rgba(199,146,54,.75)'}" stroke-width="1.4"/><text class="t" x="${x+w/2}" y="${y+h/2-2}" text-anchor="middle" style="font-size:19px">${t}</text><text class="s" x="${x+w/2}" y="${y+h/2+18}" text-anchor="middle" style="font-size:13px">${s}</text>`;
-g+=box(540,100,200,58,'Lever A','e.g. a co-op / community')+box(540,210,200,58,'Lever B','e.g. a market channel')+box(900,156,150,58,'Escape','the grip breaks',1);
-g+=`<line class="lk" x1="740" y1="129" x2="808" y2="170" marker-end="url(#ah)"/><line class="lk" x1="740" y1="239" x2="808" y2="198" marker-end="url(#ah)"/><line class="lk" x1="874" y1="185" x2="897" y2="185" marker-end="url(#ah)"/>`;
-g+=`<circle cx="840" cy="185" r="33" fill="${W.gold}"/><text x="840" y="192" text-anchor="middle" style="font:700 18px M;fill:${W.node}">AND</text>`;
-g+=`<text x="540" y="330" class="s" style="font-size:14px">Either lever alone barely moves it. Both together break the grip — an AND-gate.</text>`;
-out+=svg(1085,360,g,'method_patterns');}
+g+=`<text x="40" y="44" style="font:500 24px G;fill:${W.cream}">Pattern 1 — the trap</text><text x="40" y="68" class="s" style="font-size:15px">a low state that holds itself in place; it changes only with a push past a tipping point</text>`;
+// terrain: narrow pit (trap), sharp ridge, wide flat-bottomed valley (growth)
+const T='M40 150 L150 300 L190 300 L330 140 L420 255 L640 255 L720 175';
+g+=`<path d="${T} L720 330 L40 330 Z" fill="rgba(199,146,54,.07)"/>`;
+for(let x=60;x<720;x+=22)g+=`<line x1="${x}" y1="330" x2="${x+14}" y2="316" stroke="rgba(199,146,54,.12)" stroke-width="1"/>`;
+g+=`<path d="${T}" fill="none" stroke="${W.cream}" stroke-opacity=".8" stroke-width="2.2" stroke-linejoin="miter"/>`;
+g+=`<line x1="40" y1="330" x2="720" y2="330" stroke="rgba(243,236,221,.18)"/>`;
+g+=`<line x1="186" y1="284" x2="318" y2="150" stroke="${W.gold2}" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ah)"/><text x="232" y="196" text-anchor="end" style="font:italic 16px G;fill:${W.gold2}">the push</text>`;
+g+=`<circle cx="330" cy="140" r="7" fill="none" stroke="${W.gold2}" stroke-width="2"/><text x="330" y="118" text-anchor="middle" style="font:12px M;letter-spacing:1px;fill:${W.gold2}">TIPPING POINT</text>`;
+g+=`<rect x="160" y="282" width="20" height="18" rx="3" fill="${W.red}"/><text x="170" y="355" text-anchor="middle" style="font:12px M;letter-spacing:1px;fill:${W.red}">TRAP</text>`;
+g+=`<rect x="520" y="237" width="20" height="18" rx="3" fill="${W.green}"/><text x="530" y="355" text-anchor="middle" style="font:12px M;letter-spacing:1px;fill:${W.green}">GROWTH</text>`;
+g+=`<text x="40" y="388" class="s" style="font-size:15px">Once it changes, it holds — hysteresis. Escaping needs a threshold, not a nudge.</text>`;
+out+=svg(760,400,g,'pattern_trap');}
+// 4b pattern_andgate 760x330
+{let g=arrow;
+g+=`<text x="40" y="44" style="font:500 24px G;fill:${W.cream}">Pattern 2 — the inter-entity network</text><text x="40" y="68" class="s" style="font-size:15px">outcomes depend on the links between entities, not any one of them</text>`;
+const box=(x,y,w,h,t,s,hl)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${W.node}" stroke="${hl?W.green:'rgba(199,146,54,.75)'}" stroke-width="1.4"/><text class="t" x="${x+w/2}" y="${y+h/2-2}" text-anchor="middle" style="font-size:20px">${t}</text><text class="s" x="${x+w/2}" y="${y+h/2+19}" text-anchor="middle" style="font-size:14px">${s}</text>`;
+g+=box(40,105,220,62,'Lever A','e.g. a co-op / community')+box(40,215,220,62,'Lever B','e.g. a market channel')+box(540,160,180,62,'Escape','the grip breaks',1);
+g+=`<line class="lk" x1="260" y1="136" x2="358" y2="178" marker-end="url(#ah)"/><line class="lk" x1="260" y1="246" x2="358" y2="204" marker-end="url(#ah)"/><line class="lk" x1="434" y1="191" x2="536" y2="191" marker-end="url(#ah)"/>`;
+g+=`<circle cx="396" cy="191" r="36" fill="${W.gold}"/><text x="396" y="198" text-anchor="middle" style="font:700 19px M;fill:${W.node}">AND</text>`;
+g+=`<text x="40" y="318" class="s" style="font-size:15px">Either lever alone barely moves it. Both together break the grip — an AND-gate.</text>`;
+out+=svg(760,330,g,'pattern_andgate');}
 document.getElementById('out').innerHTML=out;
 </script></body></html>
