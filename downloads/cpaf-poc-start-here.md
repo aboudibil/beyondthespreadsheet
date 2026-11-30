@@ -6,7 +6,7 @@ Four steps. About 15 minutes to start; the AI then writes a first draft. Your ch
 
 ## Five things that make a good result
 
-We tested this kit several times, on two different policies (rural teachers and urban transport). The good drafts (about 35 pages, 15 or more figures, 9 or more labelled references) had all five of these; the thin ones (10 to 13 pages) missed at least one.
+I tested this kit several times, on two different policies (rural teachers and urban transport). The good drafts (about 35 pages, 15 or more figures, 9 or more labelled references) had all five of these; the thin ones (10 to 13 pages) missed at least one.
 
 1. **A capable AI with web search and a reasoning mode.** Weaker assistants missed files and mislabelled sources.
 2. **A full policy paragraph (5–8 sentences).** Say what the policy aims to do, what has been tried and how well it worked, which bodies deliver it, and what the public debate is about. A one-line policy gave a 10-page draft.
