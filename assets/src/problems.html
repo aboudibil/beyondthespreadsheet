@@ -1,0 +1,50 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:G;src:url(g400.woff2)}@font-face{font-family:G;font-style:italic;src:url(g400i.woff2)}
+@font-face{font-family:M;src:url(mono.ttf)}
+body{margin:0;background:#16221B}svg{display:block;margin:0 0 10px}
+.k{font:12px M;letter-spacing:1.5px;fill:#E6AB5E}
+.l{font:italic 14px G;fill:#9DB0AC}
+.ax{stroke:rgba(243,236,221,.22);stroke-width:1.2}
+</style></head><body><div id="o"></div><script>
+const C={bg:'#16221B',cr:'#F2ECDD',g:'#C79236',g2:'#E6AB5E',gr:'#6fbf8e',rd:'#D9705B',mu:'#9DB0AC',node:'#0E1613'};
+const W=300,H=230;
+const arrow=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="${c}" stroke-width="1.8"/></marker>`;
+function svg(id,inner){return `<svg id="${id}" xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${arrow('a'+id,C.g2)}${arrow('r'+id,C.rd)}${arrow('n'+id,C.gr)}</defs><rect width="${W}" height="${H}" fill="${C.bg}"/>${inner}</svg>`}
+const axes=`<line class="ax" x1="30" y1="175" x2="280" y2="175"/><line class="ax" x1="30" y1="40" x2="30" y2="175"/><text class="l" x="280" y="195" text-anchor="end">time</text>`;
+let o='';
+// 1 fatigue: rise then decline
+o+=svg('fatigue',`<text class="k" x="30" y="24">FATIGUE</text>${axes}
+<path d="M30 165 C70 160 85 70 120 62 C150 56 170 80 200 110 C230 138 255 150 280 155" fill="none" stroke="${C.cr}" stroke-width="2.4"/>
+<line x1="80" y1="175" x2="80" y2="182" stroke="${C.g2}" stroke-width="2"/><text class="l" x="80" y="198" text-anchor="middle">launch</text>
+<text class="l" x="122" y="50" text-anchor="middle">it works…</text><text class="l" x="288" y="98" text-anchor="end">…then fades</text>`);
+// 2 sequencing: same two steps, two orders
+o+=svg('sequencing',`<text class="k" x="30" y="24">SEQUENCING</text>
+<rect x="30" y="48" width="58" height="30" rx="6" fill="${C.node}" stroke="${C.g}" /><text x="59" y="68" text-anchor="middle" style="font:14px G;fill:${C.cr}">ground</text>
+<rect x="118" y="48" width="58" height="30" rx="6" fill="${C.node}" stroke="${C.g}"/><text x="147" y="68" text-anchor="middle" style="font:14px G;fill:${C.cr}">funds</text>
+<line x1="90" y1="63" x2="114" y2="63" stroke="${C.g2}" stroke-width="1.6" marker-end="url(#asequencing)"/>
+<line x1="178" y1="63" x2="218" y2="63" stroke="${C.gr}" stroke-width="1.8" marker-end="url(#nsequencing)"/><circle cx="240" cy="63" r="13" fill="${C.gr}"/><text x="240" y="68" text-anchor="middle" style="font:14px M;fill:${C.node}">✓</text>
+<rect x="30" y="122" width="58" height="30" rx="6" fill="${C.node}" stroke="${C.g}"/><text x="59" y="142" text-anchor="middle" style="font:14px G;fill:${C.cr}">funds</text>
+<rect x="118" y="122" width="58" height="30" rx="6" fill="${C.node}" stroke="${C.g}"/><text x="147" y="142" text-anchor="middle" style="font:14px G;fill:${C.cr}">ground</text>
+<line x1="90" y1="137" x2="114" y2="137" stroke="${C.g2}" stroke-width="1.6"/>
+<line x1="178" y1="137" x2="218" y2="137" stroke="${C.rd}" stroke-width="1.8" marker-end="url(#rsequencing)"/><circle cx="240" cy="137" r="13" fill="${C.rd}"/><text x="240" y="142" text-anchor="middle" style="font:14px M;fill:${C.node}">✕</text>
+<text class="l" x="30" y="195">same steps, different order, different result</text>`);
+// 3 structure: money bars rise, outcome flat
+let bars='';for(let i=0;i<6;i++){const h=20+i*18;bars+=`<rect x="${48+i*38}" y="${175-h}" width="20" height="${h}" fill="rgba(199,146,54,.55)"/>`}
+o+=svg('structure',`<text class="k" x="30" y="24">STRUCTURE</text>${axes}${bars}
+<path d="M40 128 L270 124" fill="none" stroke="${C.cr}" stroke-width="2.4"/>
+<text class="l" x="40" y="112">outcome stays flat</text><text class="l" x="44" y="56">more money…</text>`);
+// 4 conflict: two policies pushing in opposite directions
+o+=svg('conflict',`<text class="k" x="30" y="24">CONFLICT</text>
+<line x1="40" y1="110" x2="270" y2="110" class="ax"/>
+<circle cx="155" cy="110" r="10" fill="${C.cr}"/>
+<line x1="60" y1="110" x2="138" y2="110" stroke="${C.g2}" stroke-width="3" marker-end="url(#aconflict)"/>
+<line x1="250" y1="110" x2="172" y2="110" stroke="${C.g2}" stroke-width="3" marker-end="url(#aconflict)"/>
+<text class="l" x="62" y="94">policy A</text><text class="l" x="248" y="94" text-anchor="end">policy B</text>
+<text class="l" x="155" y="150" text-anchor="middle">two good policies, chosen in</text><text class="l" x="155" y="168" text-anchor="middle">different rooms: no net movement</text>`);
+// 5 trade-offs: one up, other down
+o+=svg('tradeoffs',`<text class="k" x="30" y="24">TRADE-OFFS</text>${axes.replace('time','')}
+<path d="M30 140 C110 136 170 80 280 62" fill="none" stroke="${C.gr}" stroke-width="2.4"/>
+<path d="M30 100 C110 104 170 140 280 160" fill="none" stroke="${C.rd}" stroke-width="2.4"/>
+<text class="l" x="276" y="54" text-anchor="end">the target improves</text><text class="l" x="268" y="190" text-anchor="end">something else slips</text>`);
+document.getElementById('o').innerHTML=o;
+</script></body></html>
