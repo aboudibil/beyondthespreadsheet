@@ -78,3 +78,4 @@ footer{padding:52px 0 60px;background:var(--bg2)}
 
 @media(max-width:760px){.steps10{grid-template-columns:repeat(2,1fr)!important}.stepslegend{grid-template-columns:1fr!important}}
 section p a:not(.btn):not(.mini){color:var(--gold2);border-bottom:1px solid var(--line)}
+.probgrid{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 6px;max-width:1000px}.probgrid img{width:calc((100% - 24px)/3);height:auto;border:1px solid var(--line);border-radius:10px;display:block}@media(max-width:760px){.probgrid img{width:calc((100% - 12px)/2)}}@media(max-width:480px){.probgrid img{width:100%}}
