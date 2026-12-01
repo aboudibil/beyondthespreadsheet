@@ -19,26 +19,26 @@ function svg(w,h,inner,name){return `<svg id="${name}" xmlns="http://www.w3.org/
 const arrow=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="${W.gold2}" stroke-width="1.6"/></marker></defs>`;
 let out='';
 // 1 method_d4core 980x600
-{let n=[['D1','Networks','sets delivery into the loops',490,90],['D2','Attractors','the states the stocks settle into',672,195],['D3','Narrative','gates which flows run',672,405],['D5','Geography','scales the flow rates',490,510],['D6','Agents','feed the aggregate stocks',308,405],['D7','Uncertainty','wraps the whole run',308,195]];
+{let n=[['D1','Network','sets delivery into the loops',490,90],['D2','Attractors','the states the stocks settle into',672,195],['D3','Narratives','gates which flows run',672,405],['D5','Space &amp; time','scales the flow rates',490,510],['D6','Actors','feed the aggregate stocks',308,405],['D7','Uncertainty','wraps the whole run',308,195]];
 let g=arrow;
 g+=`<line class="hair" x1="390" y1="228" x2="394" y2="252"/><line class="hair" x1="590" y1="228" x2="586" y2="252"/><line class="hair" x1="390" y1="372" x2="394" y2="348"/><line class="hair" x1="590" y1="372" x2="586" y2="348"/>`;
 g+=`<line class="lk" x1="490" y1="124" x2="490" y2="244" marker-end="url(#ah)"/><line class="lk" x1="490" y1="476" x2="490" y2="356" marker-end="url(#ah)"/>`;
 n.forEach(a=>g+=node(a[3],a[4],188,66,a[0],a[1],a[2]));
-g+=`<rect x="360" y="252" width="260" height="96" rx="14" fill="${W.gold}"/><text class="ct" x="490" y="292" text-anchor="middle">D4 · System dynamics</text><text class="cs" x="490" y="318" text-anchor="middle">the stocks &amp; loops — the engine</text>`;
+g+=`<rect x="360" y="252" width="260" height="96" rx="14" fill="${W.gold}"/><text class="ct" x="490" y="292" text-anchor="middle">D4 · Stocks &amp; loops</text><text class="cs" x="490" y="318" text-anchor="middle">the stocks &amp; loops — the engine</text>`;
 out+=svg(980,600,g,'method_d4core');}
 // 2 method_coupled_core 900x600 (hexagon, D4 centre)
-{let P={D1:[450,96],D2:[628,198],D3:[628,402],D5:[450,505],D6:[272,402],D7:[272,198]};let names={D1:'Networks',D2:'Attractors',D3:'Narrative',D5:'Geography',D6:'Agents',D7:'Uncertainty'};
+{let P={D1:[450,96],D2:[628,198],D3:[628,402],D5:[450,505],D6:[272,402],D7:[272,198]};let names={D1:'Network',D2:'Attractors',D3:'Narratives',D5:'Space &amp; time',D6:'Actors',D7:'Uncertainty'};
 let k=Object.keys(P),g='';for(let i=0;i<k.length;i++)for(let j=i+1;j<k.length;j++)g+=`<line class="hair" x1="${P[k[i]][0]}" y1="${P[k[i]][1]}" x2="${P[k[j]][0]}" y2="${P[k[j]][1]}"/>`;
 k.forEach(id=>g+=`<line class="lk" x1="450" y1="300" x2="${P[id][0]}" y2="${P[id][1]}"/>`);
-k.forEach(id=>g+=node(P[id][0],P[id][1],128,54,id,names[id]));
-g+=`<rect x="326" y="262" width="248" height="76" rx="12" fill="${W.gold}"/><text class="ct" x="450" y="296" text-anchor="middle">D4 · System dynamics</text><text class="cs" x="450" y="320" text-anchor="middle">the engine at the core</text>`;
+k.forEach(id=>g+=node(P[id][0],P[id][1],140,54,id,names[id]));
+g+=`<rect x="326" y="262" width="248" height="76" rx="12" fill="${W.gold}"/><text class="ct" x="450" y="296" text-anchor="middle">D4 · Stocks &amp; loops</text><text class="cs" x="450" y="320" text-anchor="middle">the engine at the core</text>`;
 out+=svg(900,600,g,'method_coupled_core');}
 // 3 concept_dimensions 900x520 (heptagon around CPAF)
-{let ids=['D1','D2','D3','D4','D5','D6','D7'],names=['Networks','Attractors','Narrative','Feedback','Geography','Agents','Uncertainty'];
+{let ids=['D1','D2','D3','D4','D5','D6','D7'],names=['Network','Attractors','Narratives','Stocks &amp; loops','Space &amp; time','Actors','Uncertainty'];
 let cx=450,cy=262,R=195,P=ids.map((_,i)=>{let a=-Math.PI/2+i*2*Math.PI/7;return[cx+R*1.02*Math.cos(a),cy+R*0.93*Math.sin(a)]});
 let g='';for(let i=0;i<7;i++)for(let j=i+1;j<7;j++)g+=`<line class="hair" x1="${P[i][0]}" y1="${P[i][1]}" x2="${P[j][0]}" y2="${P[j][1]}"/>`;
 P.forEach(p=>g+=`<line class="lk" x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}"/>`);
-P.forEach((p,i)=>g+=node(p[0],p[1],136,52,ids[i],names[i]));
+P.forEach((p,i)=>g+=node(p[0],p[1],150,52,ids[i],names[i]));
 g+=`<circle cx="${cx}" cy="${cy}" r="46" fill="${W.gold}"/><text class="ct" x="${cx}" y="${cy+4}" text-anchor="middle">CPAF</text><text x="${cx}" y="${cy+22}" text-anchor="middle" style="font:12px M;fill:#2a2110">runtime</text>`;
 out+=svg(900,520,g,'concept_dimensions');}
 // 4a pattern_trap 760x400 — angular terrain, no rounded humps
