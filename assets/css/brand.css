@@ -75,3 +75,6 @@ footer{padding:52px 0 60px;background:var(--bg2)}
 .cite{color:var(--muted);font-family:var(--mono);font-size:11px;margin-top:12px;max-width:760px;line-height:1.7}
 .lic{color:var(--muted);font-family:var(--mono);font-size:11px;margin-top:12px}
 @media(max-width:760px){.wrap{padding:0 24px}.navlinks{gap:14px;font-size:11px}.navlinks a:not(.pill){display:none}h1{font-size:42px}.lede{font-size:19px}h2{font-size:29px}header .wrap{padding:52px 24px}}
+
+@media(max-width:760px){.steps10{grid-template-columns:repeat(2,1fr)!important}.stepslegend{grid-template-columns:1fr!important}}
+section p a:not(.btn):not(.mini){color:var(--gold2);border-bottom:1px solid var(--line)}
