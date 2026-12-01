@@ -43,6 +43,7 @@
 <div class="cta"><a class="btn primary" href="/contribute.html">Share your tool</a></div></div></section><footer><div class="wrap"><div class="fbrand">BEYOND THE SPREADSHEET</div>
 <p class="body" style="margin-top:14px;max-width:640px">A monthly note for the public-sector problems a spreadsheet can't see. <a data-subscribe href="#" style="color:var(--gold2);border-bottom:1px solid var(--line)">Subscribe on LinkedIn &#8594;</a></p>
 <p class="disc">Written in a personal capacity. Views my own; they do not represent my employer or any organisation I serve. CPAF v6 is a reasoning instrument, not a forecaster.</p>
+<p class="disc">Visits and downloads are counted anonymously with GoatCounter: no cookies, no personal data.</p>
 <p class="cite">Abboudi, B. (2026). Modelling Policy Complexity: A Computational Framework for Analysing Multi-Ministry Coordination. Jindal School of Government and Public Policy, O.P. Jindal Global University.</p>
 <p class="lic">Content CC BY 4.0 · Code MIT · CPAF v6 developed and maintained by Bilel Abboudi, an evolution of the framework introduced in the author's graduate work.</p></div></footer>
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
@@ -55,4 +56,19 @@
     });
   }
 </script>
-<script src="/assets/js/site.js"></script></body></html>
+<script src="/assets/js/site.js"></script><!-- Anonymous visit counter (GoatCounter): no cookies, no personal data -->
+<script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');
+  if(!a||!window.goatcounter||!window.goatcounter.count)return;
+  var u;try{u=new URL(a.href,location.href)}catch(x){return}
+  var isFile=/\/(downloads|docs)\/[^\/]+\.(pdf|md|zip|docx|xlsx|html)$/i.test(u.pathname)&&!/\/docs\/index\.html$/i.test(u.pathname);
+  if(u.host===location.host&&isFile){
+    window.goatcounter.count({path:'download'+u.pathname,title:'Download: '+u.pathname.split('/').pop(),event:true});
+  }else if(u.host&&u.host!==location.host&&/^https?:$/.test(u.protocol)){
+    window.goatcounter.count({path:'outbound/'+u.host,title:'Outbound: '+u.host,event:true});
+  }
+},true);
+</script>
+<script data-goatcounter="https://beyondthespreadsheet.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
