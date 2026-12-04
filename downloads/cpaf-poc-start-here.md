@@ -6,7 +6,7 @@ Four steps. About 15 minutes to start; the AI then writes a first draft. Your ch
 
 ## Five things that make a good result
 
-I tested this kit several times, on two different policies (rural teachers and urban transport). The good drafts (about 35 pages, 15 or more figures, 9 or more labelled references) had all five of these; the thin ones (10 to 13 pages) missed at least one.
+I tested this kit several times, on two different policies (rural teachers and urban transport), with more than one AI assistant. Length varies a lot by assistant: the example PoC itself is 13 pages, and the longest test drafts were nearly three times that. Judge a draft by the quick check at the end of this sheet, not by its length. In the tests, the drafts that missed any of these five points were the thinnest.
 
 1. **A capable AI with web search and a reasoning mode.** Weaker assistants missed files and mislabelled sources.
 2. **A full policy paragraph (5–8 sentences).** Say what the policy aims to do, what has been tried and how well it worked, which bodies deliver it, and what the public debate is about. A one-line policy gave a 10-page draft.
@@ -25,7 +25,7 @@ Use a **new** chat, so earlier conversations do not mix in.
 1. `1_CPAF_Concept_Note.pdf`
 2. `2_CPAF_v6_Theoretical_Foundations_Companion.pdf`
 3. `3_Example_PoC_AI_in_Public_Administration_v2.1.pdf`
-4. `4_CPAF_PoC_Authoring_Prompt_v4.md`
+4. `4_CPAF_PoC_Authoring_Prompt_v4.1.md`
 
 The fourth file is the rulebook the AI follows. **Upload it; you do not need to read it or paste it.**
 
@@ -64,6 +64,7 @@ If the AI cannot create files, copy the text from the chat into a document yours
 - [ ] All seven lenses are used, with content about **your** policy
 - [ ] At least three couplings between lenses are named
 - [ ] Stable states (including a trap and an escape) come from the evidence, not copied from the example
+- [ ] Its sections follow the example PoC, with figures that show the states and the mechanism
 - [ ] References are listed with an honest status: full text read, abstract read, or located only
 - [ ] Figures say which countries and years they cover
 - [ ] No "the model shows": nothing has been modelled yet
