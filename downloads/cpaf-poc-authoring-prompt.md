@@ -1,4 +1,4 @@
-# CPAF PoC Authoring Prompt — v4 (November 2026)
+# CPAF PoC Authoring Prompt — v4.1 (December 2026)
 
 Use this prompt to produce a **CPAF proof of concept (PoC)** for one public policy, with an AI assistant as your working partner. Paste the whole prompt into a capable AI that has **web search and file upload**, upload the files listed below, then work through the ten steps in order.
 
@@ -143,7 +143,7 @@ Whatever the source, every reference goes through step 6. If the AI found it, th
 
 **Goal:** a first full draft.
 
-**AI does:** draft the PoC in the structure, tone and level of claim of the uploaded template, using the anatomy below. Include the disclaimer box.
+**AI does:** draft the PoC following the uploaded template: its section order, tone and level of claim, and its figures (draw conceptual figures for this policy that do the same job as the template's). Check that the draft covers everything in the content checklist below. Include the disclaimer box.
 
 ### Step 5 — Correct the substance (analyst-led)
 
@@ -214,7 +214,9 @@ A model is built only from an approved PoC, and only when the policy needs one. 
 
 ---
 
-## PoC anatomy (target structure)
+## PoC content checklist
+
+The section order comes from the template. This table lists what the draft must cover, and at which step each part is first written; it is not a section order.
 
 | # | Section | Filled at step |
 |---|---|---|
@@ -228,7 +230,7 @@ A model is built only from an approved PoC, and only when the policy needs one. 
 | 7 | Routes out, ordered by leverage depth (shallow, medium, deep) | 3d |
 | 8 | What the analysis does and does not claim, with the disconfirming evidence | 7 |
 | Annex A | The seven-lens mapping table, the couplings, and what was changed for this policy | 3b, 3c, 5 |
-| Annex B | References, grouped; verified anchors kept apart from illustrative figures | 6 |
+| Annex B | References, grouped, each with its status label (full text read, abstract read, located only); verified anchors kept apart from illustrative figures. The template's own list has no labels because it is a finished PoC; a first draft needs them | 4, 6 |
 
 ---
 
@@ -279,4 +281,4 @@ The AI in public administration PoC went from version 1 (August 2026) to version
 - **Step 7 (outside review):** a key statistic from a private-sector study gained three caveats (population, measure, preliminary status); a finding that cut against the PoC was added to the body; and an untested property (hysteresis) was restated as a hypothesis.
 - **Step 8 (positioning):** a reference to the author's own government was removed, along with named country examples.
 
-*Version 4 returns to the simple version 3 and adds three honesty fixes: the scope of figures, honest source labels, and deriving the structure rather than copying it. It replaces all earlier versions.*
+*Version 4 returns to the simple version 3 and adds three honesty fixes: the scope of figures, honest source labels, and deriving the structure rather than copying it. Version 4.1 changes only step 4 and the table above: the template sets the section order and the figures, the table is a checklist of content, and its Annex B row now asks for the status labels from the first draft. Before, step 4 pointed to both the template and the table, and different assistants followed different ones. It replaces all earlier versions.*
