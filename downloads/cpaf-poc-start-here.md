@@ -25,7 +25,7 @@ Use a **new** chat, so earlier conversations do not mix in.
 1. `1_CPAF_Concept_Note.pdf`
 2. `2_CPAF_v6_Theoretical_Foundations_Companion.pdf`
 3. `3_Example_PoC_AI_in_Public_Administration_v2.1.pdf`
-4. `4_CPAF_PoC_Authoring_Prompt_v4.1.md`
+4. `4_CPAF_PoC_Authoring_Prompt_v4.3.md`
 
 The fourth file is the rulebook the AI follows. **Upload it; you do not need to read it or paste it.**
 
@@ -65,6 +65,7 @@ If the AI cannot create files, copy the text from the chat into a document yours
 - [ ] At least three couplings between lenses are named
 - [ ] Stable states (including a trap and an escape) come from the evidence, not copied from the example
 - [ ] Its sections follow the example PoC, with figures that show the states and the mechanism
+- [ ] Any 'checkpoint', 'protocol' or other process section the AI added has been deleted (the PoC shows the finished analysis only)
 - [ ] References are listed with an honest status: full text read, abstract read, or located only
 - [ ] Figures say which countries and years they cover
 - [ ] No "the model shows": nothing has been modelled yet
