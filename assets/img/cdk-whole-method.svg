@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs><marker id="a7D6B5E" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#7D6B5E"/></marker><marker id="a1F4E5F" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#1F4E5F"/></marker><marker id="aB5562F" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#B5562F"/></marker><marker id="aC98A1B" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#C98A1B"/></marker><marker id="a2A2420" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#2A2420"/></marker></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="white" stroke="none" stroke-width="0"/>
+<text x="800" y="58" font-family="Caladea" font-size="38" fill="#1F4E5F" font-weight="bold" font-style="normal" text-anchor="middle">One method: a main tool and an add-on</text>
+<text x="800" y="94" font-family="Carlito" font-size="22" fill="#7D6B5E" font-weight="normal" font-style="normal" text-anchor="middle">Master the lens first. The six patterns sharpen the questions on its gaps.</text>
+<rect x="40" y="120" width="1520" height="250" rx="10" fill="#E6EEF0" stroke="none" stroke-width="0"/>
+<text x="140" y="152" font-family="Carlito" font-size="22" fill="#1F4E5F" font-weight="bold" font-style="normal" text-anchor="start">PART 1  ·  THE LENS (CDPL), the main tool: finds the gaps</text>
+<rect x="56" y="132" width="70" height="28" rx="14" fill="#1F4E5F" stroke="none" stroke-width="0"/>
+<text x="91" y="152" font-family="Carlito" font-size="16" fill="white" font-weight="bold" font-style="normal" text-anchor="middle">FIND</text>
+<text x="1540" y="152" font-family="Carlito" font-size="16" fill="#7D6B5E" font-weight="normal" font-style="normal" text-anchor="end">UNESCO Bangkok (2005), applied with the projection method</text>
+<rect x="60" y="172" width="200" height="140" rx="10" fill="white" stroke="#1F4E5F" stroke-width="2"/>
+<path d="M60,182 a10,10 0 0 1 10,-10 h180 a10,10 0 0 1 10,10 v24 h-200 z" fill="#1F4E5F"/>
+<text x="160.0" y="196" font-family="Carlito" font-size="18" fill="white" font-weight="bold" font-style="normal" text-anchor="middle">Step 0</text>
+<text x="160.0" y="234" font-family="Carlito" font-size="18" fill="#2A2420" font-weight="bold" font-style="normal" text-anchor="middle">Scan the context</text>
+<text x="160.0" y="258" font-family="Carlito" font-size="16" fill="#2A2420" font-weight="normal" font-style="normal" text-anchor="middle">seven context</text>
+<text x="160.0" y="282" font-family="Carlito" font-size="16" fill="#2A2420" font-weight="normal" font-style="normal" text-anchor="middle">questions</text>
+<line x1="262" y1="242.0" x2="284" y2="242.0" stroke="#1F4E5F" stroke-width="2.5" marker-end="url(#a1F4E5F)"/>
+<rect x="286" y="172" width="200" height="140" rx="10" fill="white" stroke="#1F4E5F" stroke-width="2"/>
+<path d="M286,182 a10,10 0 0 1 10,-10 h180 a10,10 0 0 1 10,10 v24 h-200 z" fill="#1F4E5F"/>
+<text x="386.0" y="196" font-family="Carlito" font-size="18" fill="white" font-weight="bold" font-style="normal" text-anchor="middle">Step 1</text>
+<text x="386.0" y="234" font-family="Carlito" font-size="18" fill="#2A2420" font-weight="bold" font-style="normal" text-anchor="middle">Project the text</text>
+<text x="386.0" y="258" font-family="Carlito" font-size="16" fill="#2A2420" font-weight="normal" font-style="normal" text-anchor="middle">on the ten axes:</text>
+<text x="386.0" y="282" font-family="Carlito" font-size="16" fill="#2A2420" font-weight="normal" font-style="normal" text-anchor="middle">supports, hinders, silent</text>
+<line x1="488" y1="242.0" x2="510" y2="242.0" stroke="#1F4E5F" stroke-width="2.5" marker-end="url(#a1F4E5F)"/>
+<rect x="512" y="172" width="200" height="140" rx="10" fill="white" stroke="#1F4E5F" stroke-width="2"/>
+<path d="M512,182 a10,10 0 0 1 10,-10 h180 a10,10 0 0 1 10,10 v24 h-200 z" fill="#1F4E5F"/>
+<text x="612.0" y="196" font-family="Carlito" font-size="18" fill="white" font-weight="bold" font-style="normal" text-anchor="middle">Step 2</text>
+<text x="612.0" y="234" font-family="Carlito" font-size="18" fill="#2A2420" font-weight="bold" font-style="normal" text-anchor="middle">Question the axes</text>
+<text x="612.0" y="258" font-family="Carlito" font-size="16" fill="#2A2420" font-weight="normal" font-style="normal" text-anchor="middle">silent and hindering</text>
+<text x="612.0" y="282" font-family="Carlito" font-size="16" fill="#2A2420" font-weight="normal" font-style="normal" text-anchor="middle">axes first</text>
+<line x1="714" y1="242.0" x2="736" y2="242.0" stroke="#1F4E5F" stroke-width="2.5" marker-end="url(#a1F4E5F)"/>
+<rect x="738" y="172" width="200" height="140" rx="10" fill="white" stroke="#1F4E5F" stroke-width="2"/>
+<path d="M738,182 a10,10 0 0 1 10,-10 h180 a10,10 0 0 1 10,10 v24 h-200 z" fill="#1F4E5F"/>
+<text x="838.0" y="196" font-family="Carlito" font-size="18" fill="white" font-weight="bold" font-style="normal" text-anchor="middle">Step 3</text>
+<text x="838.0" y="234" font-family="Carlito" font-size="18" fill="#2A2420" font-weight="bold" font-style="normal" text-anchor="middle">Indicators</text>
+<text x="838.0" y="258" font-family="Carlito" font-size="16" fill="#2A2420" font-weight="normal" font-style="normal" text-anchor="middle">and options</text>
+<text x="838.0" y="282" font-family="Carlito" font-size="16" fill="#2A2420" font-weight="normal" font-style="normal" text-anchor="middle">with their cost</text>
+<line x1="940" y1="242.0" x2="998" y2="242.0" stroke="#1F4E5F" stroke-width="2.5" marker-end="url(#a1F4E5F)"/>
+<rect x="1000" y="168" width="540" height="148" rx="10" fill="white" stroke="#1F4E5F" stroke-width="3"/>
+<text x="1270" y="198" font-family="Carlito" font-size="19" fill="#1F4E5F" font-weight="bold" font-style="normal" text-anchor="middle">LENS RESULTS</text>
+<text x="1030" y="228" font-family="Carlito" font-size="17" fill="#2A2420" font-weight="normal" font-style="normal" text-anchor="start">•  the gaps, axis by axis, with their quotes</text>
+<text x="1030" y="252" font-family="Carlito" font-size="17" fill="#2A2420" font-weight="normal" font-style="normal" text-anchor="start">•  questions, and whom to ask</text>
+<text x="1030" y="276" font-family="Carlito" font-size="17" fill="#2A2420" font-weight="normal" font-style="normal" text-anchor="start">•  one indicator per gap</text>
+<text x="1030" y="300" font-family="Carlito" font-size="17" fill="#2A2420" font-weight="normal" font-style="normal" text-anchor="start">•  options for the owner, with their cost</text>
+<text x="60" y="352" font-family="Carlito" font-size="15" fill="#7D6B5E" font-weight="normal" font-style="italic" text-anchor="start">In the kit, Part 1 gives these as the full analysis and the main results.</text>
+<line x1="1270" y1="318" x2="1270" y2="398" stroke="#C98A1B" stroke-width="3" marker-end="url(#aC98A1B)"/>
+<rect x="1000" y="400" width="540" height="118" rx="10" fill="#FBEBC8" stroke="#C98A1B" stroke-width="2.5"/>
+<text x="1270.0" y="430" font-family="Carlito" font-size="19" fill="#7A5410" font-weight="bold" font-style="normal" text-anchor="middle">CHECKPOINT  ·  you, about 10 minutes</text>
+<text x="1270.0" y="460" font-family="Carlito" font-size="17" fill="#2A2420" font-weight="normal" font-style="normal" text-anchor="middle">Whole text read  ·  quotes exact  ·  gaps real</text>
+<text x="1270.0" y="492" font-family="Carlito" font-size="17" fill="#7A5410" font-weight="bold" font-style="normal" text-anchor="middle">Go on  ·  project again  ·  stop</text>
+<rect x="40" y="400" width="920" height="180" rx="10" fill="#F8E7E0" stroke="#B5562F" stroke-width="2.5"/>
+<text x="144" y="432" font-family="Carlito" font-size="22" fill="#B5562F" font-weight="bold" font-style="normal" text-anchor="start">PART 2  ·  THE SIX PATTERNS, the add-on: asks sharper questions</text>
+<rect x="56" y="412" width="70" height="28" rx="14" fill="#B5562F" stroke="none" stroke-width="0"/>
+<text x="91" y="432" font-family="Carlito" font-size="16" fill="white" font-weight="bold" font-style="normal" text-anchor="middle">ASK</text>
+<text x="62" y="462" font-family="Carlito" font-size="18" fill="#2A2420" font-weight="normal" font-style="normal" text-anchor="start">For each gap of the lens: does it resemble a known way projects have failed, or none?</text>
+<rect x="62" y="480" width="100" height="32" rx="16" fill="white" stroke="#B5562F" stroke-width="1.5"/>
+<text x="112.0" y="502" font-family="Carlito" font-size="15" fill="#B5562F" font-weight="bold" font-style="normal" text-anchor="middle">P1 Power</text>
+<rect x="172.0" y="480" width="112" height="32" rx="16" fill="white" stroke="#B5562F" stroke-width="1.5"/>
+<text x="228.0" y="502" font-family="Carlito" font-size="15" fill="#B5562F" font-weight="bold" font-style="normal" text-anchor="middle">P2 Meaning</text>
+<rect x="294.0" y="480" width="132" height="32" rx="16" fill="white" stroke="#B5562F" stroke-width="1.5"/>
+<text x="360.0" y="502" font-family="Carlito" font-size="15" fill="#B5562F" font-weight="bold" font-style="normal" text-anchor="middle">P3 Local system</text>
+<rect x="436.0" y="480" width="190" height="32" rx="16" fill="white" stroke="#B5562F" stroke-width="1.5"/>
+<text x="531.0" y="502" font-family="Carlito" font-size="15" fill="#B5562F" font-weight="bold" font-style="normal" text-anchor="middle">P4 Model from elsewhere</text>
+<rect x="636.0" y="480" width="172" height="32" rx="16" fill="white" stroke="#B5562F" stroke-width="1.5"/>
+<text x="722.0" y="502" font-family="Carlito" font-size="15" fill="#B5562F" font-weight="bold" font-style="normal" text-anchor="middle">P5 Need from outside</text>
+<rect x="818.0" y="480" width="120" height="32" rx="16" fill="white" stroke="#B5562F" stroke-width="1.5"/>
+<text x="878.0" y="502" font-family="Carlito" font-size="15" fill="#B5562F" font-weight="bold" font-style="normal" text-anchor="middle">P6 "Tradition"</text>
+<text x="62" y="540" font-family="Carlito" font-size="17" fill="#2A2420" font-weight="normal" font-style="normal" text-anchor="start">Gives: sharper questions, and whom to ask. The design's own answer is checked too.</text>
+<text x="62" y="566" font-family="Carlito" font-size="15" fill="#7D6B5E" font-weight="normal" font-style="italic" text-anchor="start">A pattern is a question to ask, never a verdict. "None" is a normal answer.</text>
+<line x1="998" y1="459.0" x2="964" y2="459.0" stroke="#B5562F" stroke-width="3" marker-end="url(#aB5562F)"/>
+<rect x="40" y="630" width="920" height="150" rx="10" fill="#1F4E5F" stroke="none" stroke-width="0"/>
+<text x="500" y="666" font-family="Carlito" font-size="22" fill="white" font-weight="bold" font-style="normal" text-anchor="middle">THE OVERALL PICTURE</text>
+<text x="500" y="698" font-family="Carlito" font-size="18" fill="white" font-weight="normal" font-style="normal" text-anchor="middle">what the design does well  ·  the grid of gaps and patterns</text>
+<text x="500" y="724" font-family="Carlito" font-size="18" fill="white" font-weight="normal" font-style="normal" text-anchor="middle">open questions  ·  who to ask what</text>
+<text x="500" y="758" font-family="Carlito" font-size="16" fill="#D7E4E8" font-weight="normal" font-style="italic" text-anchor="middle">Lens results + pattern check, in at most four pages</text>
+<line x1="500" y1="582" x2="500" y2="628" stroke="#B5562F" stroke-width="3" marker-end="url(#aB5562F)"/>
+<rect x="1000" y="630" width="540" height="150" rx="10" fill="white" stroke="#2A2420" stroke-width="2.5"/>
+<text x="1290" y="666" font-family="Carlito" font-size="20" fill="#2A2420" font-weight="bold" font-style="normal" text-anchor="middle">THE OWNER DECIDES</text>
+<rect x="1016" y="646" width="70" height="28" rx="14" fill="#2A2420" stroke="none" stroke-width="0"/>
+<text x="1051" y="666" font-family="Carlito" font-size="16" fill="white" font-weight="bold" font-style="normal" text-anchor="middle">ACT</text>
+<text x="1270" y="696" font-family="Carlito" font-size="17" fill="#7D6B5E" font-weight="normal" font-style="italic" text-anchor="middle">with the people concerned</text>
+<text x="1270" y="728" font-family="Carlito" font-size="17" fill="#2A2420" font-weight="normal" font-style="normal" text-anchor="middle">Step 4  Adjust the design, or not</text>
+<text x="1270" y="754" font-family="Carlito" font-size="17" fill="#2A2420" font-weight="normal" font-style="normal" text-anchor="middle">Step 5  Re-project and monitor, back to Step 1</text>
+<line x1="962" y1="705" x2="998" y2="705" stroke="#7D6B5E" stroke-width="3" marker-end="url(#a7D6B5E)"/>
+<text x="800" y="820" font-family="Carlito" font-size="18" fill="#1F4E5F" font-weight="bold" font-style="normal" text-anchor="middle">Nothing is scored, ranked or predicted.</text>
+<text x="800" y="862" font-family="Carlito" font-size="14" fill="#7D6B5E" font-weight="normal" font-style="normal" text-anchor="middle">Lens: UNESCO Bangkok (2005), Cultural Diversity Programming Lens. Projection method: Aboudi (2008). Patterns: published research (see 5_Pattern_Check).</text>
+</svg>

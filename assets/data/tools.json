@@ -23,6 +23,17 @@
       "docs": "/downloads/consultocracy-seven-lenses-analysis.pdf"
     },
     {
+      "name": "Culture and Development Kit",
+      "question": "Does a project fit the people it is meant to serve?",
+      "theory": "UNESCO Bangkok's CDPL (2005) · directed content analysis · six patterns of project failure",
+      "status": "live",
+      "tags": "Ex-ante, AI prompt kit",
+      "contributor": "Bilel Abboudi",
+      "open": "/culture.html",
+      "download": "/downloads/culture-development-kit.zip",
+      "docs": "/downloads/culture-development-kit-real-example.pdf"
+    },
+    {
       "name": "Monitoring & assessment",
       "question": "Is a policy doing what it set out to?",
       "theory": "Introduced in a forthcoming edition",
