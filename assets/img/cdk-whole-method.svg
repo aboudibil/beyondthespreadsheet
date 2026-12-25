@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
 <defs><marker id="a7D6B5E" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#7D6B5E"/></marker><marker id="a1F4E5F" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#1F4E5F"/></marker><marker id="aB5562F" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#B5562F"/></marker><marker id="aC98A1B" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#C98A1B"/></marker><marker id="a2A2420" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#2A2420"/></marker></defs>
 <rect x="0" y="0" width="1600" height="900" rx="0" fill="white" stroke="none" stroke-width="0"/>
-<text x="800" y="58" font-family="Caladea" font-size="38" fill="#1F4E5F" font-weight="bold" font-style="normal" text-anchor="middle">One method: a main tool and an add-on</text>
-<text x="800" y="94" font-family="Carlito" font-size="22" fill="#7D6B5E" font-weight="normal" font-style="normal" text-anchor="middle">Master the lens first. The six patterns sharpen the questions on its gaps.</text>
+<text x="800" y="58" font-family="Caladea" font-size="38" fill="#1F4E5F" font-weight="bold" font-style="normal" text-anchor="middle">One method: the lens at the core, an optional add-on</text>
+<text x="800" y="94" font-family="Carlito" font-size="22" fill="#7D6B5E" font-weight="normal" font-style="normal" text-anchor="middle">The lens finds the gaps and asks its questions. If needed, the six patterns sharpen them.</text>
 <rect x="40" y="120" width="1520" height="250" rx="10" fill="#E6EEF0" stroke="none" stroke-width="0"/>
-<text x="140" y="152" font-family="Carlito" font-size="22" fill="#1F4E5F" font-weight="bold" font-style="normal" text-anchor="start">PART 1  ·  THE LENS (CDPL), the main tool: finds the gaps</text>
+<text x="140" y="152" font-family="Carlito" font-size="22" fill="#1F4E5F" font-weight="bold" font-style="normal" text-anchor="start">PART 1  ·  THE LENS (CDPL), the core: finds the gaps and asks the questions</text>
 <rect x="56" y="132" width="70" height="28" rx="14" fill="#1F4E5F" stroke="none" stroke-width="0"/>
 <text x="91" y="152" font-family="Carlito" font-size="16" fill="white" font-weight="bold" font-style="normal" text-anchor="middle">FIND</text>
 <text x="1540" y="152" font-family="Carlito" font-size="16" fill="#7D6B5E" font-weight="normal" font-style="normal" text-anchor="end">UNESCO Bangkok (2005), applied with the projection method</text>
@@ -47,11 +47,11 @@
 <rect x="1000" y="400" width="540" height="118" rx="10" fill="#FBEBC8" stroke="#C98A1B" stroke-width="2.5"/>
 <text x="1270.0" y="430" font-family="Carlito" font-size="19" fill="#7A5410" font-weight="bold" font-style="normal" text-anchor="middle">CHECKPOINT  ·  you, about 10 minutes</text>
 <text x="1270.0" y="460" font-family="Carlito" font-size="17" fill="#2A2420" font-weight="normal" font-style="normal" text-anchor="middle">Whole text read  ·  quotes exact  ·  gaps real</text>
-<text x="1270.0" y="492" font-family="Carlito" font-size="17" fill="#7A5410" font-weight="bold" font-style="normal" text-anchor="middle">Go on  ·  project again  ·  stop</text>
-<rect x="40" y="400" width="920" height="180" rx="10" fill="#F8E7E0" stroke="#B5562F" stroke-width="2.5"/>
-<text x="144" y="432" font-family="Carlito" font-size="22" fill="#B5562F" font-weight="bold" font-style="normal" text-anchor="start">PART 2  ·  THE SIX PATTERNS, the add-on: asks sharper questions</text>
-<rect x="56" y="412" width="70" height="28" rx="14" fill="#B5562F" stroke="none" stroke-width="0"/>
-<text x="91" y="432" font-family="Carlito" font-size="16" fill="white" font-weight="bold" font-style="normal" text-anchor="middle">ASK</text>
+<text x="1270.0" y="492" font-family="Carlito" font-size="17" fill="#7A5410" font-weight="bold" font-style="normal" text-anchor="middle">Go on  ·  project again  ·  stop: the lens is enough</text>
+<rect x="40" y="400" width="920" height="180" rx="10" fill="#F8E7E0" stroke="#B5562F" stroke-width="2.5" stroke-dasharray="12 8"/>
+<text x="172" y="432" font-family="Carlito" font-size="22" fill="#B5562F" font-weight="bold" font-style="normal" text-anchor="start">PART 2  ·  THE SIX PATTERNS, optional: sharpen the questions if needed</text>
+<rect x="56" y="412" width="104" height="28" rx="14" fill="#B5562F" stroke="none" stroke-width="0"/>
+<text x="108" y="432" font-family="Carlito" font-size="16" fill="white" font-weight="bold" font-style="normal" text-anchor="middle">OPTIONAL</text>
 <text x="62" y="462" font-family="Carlito" font-size="18" fill="#2A2420" font-weight="normal" font-style="normal" text-anchor="start">For each gap of the lens: does it resemble a known way projects have failed, or none?</text>
 <rect x="62" y="480" width="100" height="32" rx="16" fill="white" stroke="#B5562F" stroke-width="1.5"/>
 <text x="112.0" y="502" font-family="Carlito" font-size="15" fill="#B5562F" font-weight="bold" font-style="normal" text-anchor="middle">P1 Power</text>
@@ -69,9 +69,9 @@
 <text x="62" y="566" font-family="Carlito" font-size="15" fill="#7D6B5E" font-weight="normal" font-style="italic" text-anchor="start">A pattern is a question to ask, never a verdict. "None" is a normal answer.</text>
 <line x1="998" y1="459.0" x2="964" y2="459.0" stroke="#B5562F" stroke-width="3" marker-end="url(#aB5562F)"/>
 <rect x="40" y="630" width="920" height="150" rx="10" fill="#1F4E5F" stroke="none" stroke-width="0"/>
-<text x="500" y="666" font-family="Carlito" font-size="22" fill="white" font-weight="bold" font-style="normal" text-anchor="middle">THE OVERALL PICTURE</text>
-<text x="500" y="698" font-family="Carlito" font-size="18" fill="white" font-weight="normal" font-style="normal" text-anchor="middle">what the design does well  ·  the grid of gaps and patterns</text>
-<text x="500" y="724" font-family="Carlito" font-size="18" fill="white" font-weight="normal" font-style="normal" text-anchor="middle">open questions  ·  who to ask what</text>
+<text x="500" y="666" font-family="Carlito" font-size="22" fill="white" font-weight="bold" font-style="normal" text-anchor="middle">THE OVERALL PICTURE  ·  with Part 2</text>
+<text x="500" y="698" font-family="Carlito" font-size="18" fill="white" font-weight="normal" font-style="normal" text-anchor="middle">what the design does well  ·  open questions  ·  who to ask what</text>
+<text x="500" y="724" font-family="Carlito" font-size="18" fill="white" font-weight="normal" font-style="normal" text-anchor="middle">the grid of gaps and patterns, with a reading note</text>
 <text x="500" y="758" font-family="Carlito" font-size="16" fill="#D7E4E8" font-weight="normal" font-style="italic" text-anchor="middle">Lens results + pattern check, in at most four pages</text>
 <line x1="500" y1="582" x2="500" y2="628" stroke="#B5562F" stroke-width="3" marker-end="url(#aB5562F)"/>
 <rect x="1000" y="630" width="540" height="150" rx="10" fill="white" stroke="#2A2420" stroke-width="2.5"/>
@@ -84,4 +84,4 @@
 <line x1="962" y1="705" x2="998" y2="705" stroke="#7D6B5E" stroke-width="3" marker-end="url(#a7D6B5E)"/>
 <text x="800" y="820" font-family="Carlito" font-size="18" fill="#1F4E5F" font-weight="bold" font-style="normal" text-anchor="middle">Nothing is scored, ranked or predicted.</text>
 <text x="800" y="862" font-family="Carlito" font-size="14" fill="#7D6B5E" font-weight="normal" font-style="normal" text-anchor="middle">Lens: UNESCO Bangkok (2005), Cultural Diversity Programming Lens. Projection method: Aboudi (2008). Patterns: published research (see 5_Pattern_Check).</text>
-</svg>
+<line x1="1270" y1="520" x2="1270" y2="626" stroke="#C98A1B" stroke-width="3" marker-end="url(#aC98A1B)"/> <text x="1284" y="580" font-family="Carlito" font-size="16" fill="#7A5410" font-weight="normal" font-style="italic" text-anchor="start">the lens alone</text> </svg>
