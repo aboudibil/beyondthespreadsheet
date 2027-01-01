@@ -1,3 +1,7 @@
+// Phone and tablet menu
+(function(){const b=document.querySelector('.menubtn'),m=document.getElementById('menu');if(!b||!m)return;
+  b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu';});})();
+
 // Loads editable settings + renders the commons from data the CMS manages.
 async function loadSettings(){
   try{
@@ -10,12 +14,9 @@ async function loadSettings(){
 function toolCard(t){
   const tags=(t.tags||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>`<span class="tag">${x}</span>`).join('');
   const st=(t.status||'planned').toLowerCase();
-  const stLabel={live:'Live',next:'Next',planned:'Planned'}[st]||'Planned';
-  let cta='';
-  if(t.open) cta+=`<a class="mini g" href="${t.open}" target="_blank" rel="noopener">Open</a>`;
-  if(t.download) cta+=`<a class="mini d" href="${t.download}" download>&#8595; Download</a>`;
-  if(t.docs) cta+=`<a class="mini" href="${t.docs}">Docs</a>`;
-  const theory=t.theory?`<div class="row"><span class="rk">Theory</span><span class="rv ${t.status==='live'?'':'dim'}">${t.theory}</span></div>`:'';
+  const stLabel={live:'Live',prototype:'Prototype',next:'Next',planned:'Planned'}[st]||'Planned';
+  const cta=t.page?`<a class="mini g" href="${t.page}">Learn more</a>`:'';
+  const theory=t.theory?`<div class="row"><span class="rk">Theory</span><span class="rv ">${t.theory}</span></div>`:'';
   return `<div class="card"><div class="tags">${tags}<span class="status st-${st}">${stLabel}</span></div>
     <h3>${t.name||''}</h3><div class="sub">${t.question||''}</div>
     <div class="kv">${theory}</div>
@@ -23,15 +24,15 @@ function toolCard(t){
 }
 function contributeCard(){
   return `<div class="card dashed"><div class="tags"><span class="tag">Invited experts</span><span class="status st-open">Open</span></div>
-    <h3>Your tool here</h3><div class="sub">Public-sector-native and grounded in theory? It belongs in the commons.</div>
-    <div class="cardcta"><a class="mini" href="/contribute.html">Contribute &#8594;</a></div></div>`;
+    <h3>Your tool here</h3><div class="sub">Public-sector-native and grounded in theory? It belongs here.</div>
+    <div class="cardcta"><a class="mini" href="/contribute">Contribute &#8594;</a></div></div>`;
 }
 async function loadTools(){
   const grid=document.getElementById('tools-grid'); if(!grid) return;
   try{
     const r=await fetch('/assets/data/tools.json'); const d=await r.json();
     grid.innerHTML=(d.tools||[]).map(toolCard).join('')+contributeCard();
-  }catch(e){ grid.innerHTML=contributeCard(); }
+  }catch(e){} // keep the cards already in the page
 }
 loadSettings(); loadTools();
 
@@ -60,3 +61,30 @@ async function loadPocs(){
   }catch(e){}
 }
 loadPocs();
+
+// Copy buttons on every message, the policy box, and the quick screen
+(function(){
+  const say=(b,t)=>{const o=b.textContent;b.textContent=t;b.classList.add('done');setTimeout(()=>{b.textContent=o;b.classList.remove('done');},1800);};
+  async function copy(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){
+    const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();let k=false;try{k=document.execCommand('copy');}catch(x){}a.remove();return k;}}
+  const pol=document.getElementById('pol'),prac=document.getElementById('prac'),hint=document.getElementById('polhint');
+  document.querySelectorAll('.promptbox').forEach(p=>{
+    let t=p.querySelector('.ptext');
+    if(!t){t=document.createElement('div');t.className='ptext';[...p.childNodes].filter(n=>!(n.classList&&n.classList.contains('plabel'))).forEach(n=>t.appendChild(n));p.appendChild(t);}
+    const b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Copy';p.appendChild(b);
+    b.addEventListener('click',async()=>{
+      if(p.classList.contains('composed')&&!pol.value.trim()){pol.focus();hint.textContent='Write your policy first, or choose a practice policy. Then copy.';return;}
+      const ok=await copy(t.textContent.trim());say(b,ok?'Copied':'Select and copy');
+      if(ok&&window.goatcounter&&goatcounter.count)goatcounter.count({path:'copy: '+p.querySelector('.plabel').textContent.trim(),event:true});});});
+  if(pol){const out=document.querySelector('.composed .ptext'),base=out.textContent;
+    const upd=()=>{out.textContent=base.replace(/\s*$/,' ')+pol.value.trim();const n=(pol.value.match(/[.!?](\s|$)/g)||[]).length;
+      hint.textContent=!pol.value.trim()?'What you write stays on this page. It is not sent or saved.':n<4?'Add more: 5 to 8 sentences give a much better draft. It is not sent or saved.':'Good length. It is not sent or saved.';};
+    pol.addEventListener('input',upd);prac.addEventListener('change',()=>{if(prac.value){pol.value=prac.value;upd();}});upd();}
+  const qs=document.getElementById('qs');
+  if(qs){const r=document.getElementById('qsres');qs.addEventListener('change',()=>{
+    const c=[...qs.querySelectorAll('input:checked')],t=[...new Set(c.filter(i=>i.value==='stop').map(i=>i.dataset.t))].sort();
+    document.querySelectorAll('.file[id^="t"]').forEach(f=>f.classList.toggle('hit',t.includes(f.id.slice(1))));
+    if(c.length<8&&!t.length){r.textContent=(8-c.length)+(c.length===7?' line':' lines')+' left.';return;}
+    if(!t.length){r.innerHTML='<b>Proceed.</b> The quick screen is enough for a light engagement. Record it with the business case. For a large, long or repeated engagement, use the full templates anyway.';return;}
+    r.innerHTML='<b>Pause before you sign.</b> Start with '+(t.length>1?'templates ':'template ')+t.join(', ')+', then complete the others your organisation\'s thresholds require. <a href="#downloads">See the templates</a>'+(c.length<8?' ('+(8-c.length)+' left to answer)':'');});}
+})();

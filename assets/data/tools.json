@@ -1,48 +1,54 @@
 {
   "tools": [
     {
-      "name": "CPAF v6",
-      "question": "What could a policy mix do — and why?",
-      "theory": "System dynamics · NPF · network theory · Monte Carlo",
+      "name": "CPAF PoC Kit",
+      "need": "I am designing a policy",
+      "question": "What would your policy look like as a proof of concept?",
+      "theory": "CPAF's seven coupled lenses: networks, attractors, narratives, system dynamics, space, actors, uncertainty",
       "status": "live",
-      "tags": "Ex-ante, Multi-domain",
+      "tags": "Start here, Free kit, For your policy",
       "contributor": "Bilel Abboudi",
-      "open": "/model/",
-      "download": "/downloads/cpaf-v6-model.zip",
-      "docs": "/docs/"
+      "page": "/tools/poc-kit"
+    },
+    {
+      "name": "CPAF v6",
+      "need": "I want to see how policies interact",
+      "question": "What could a policy mix do, and why?",
+      "theory": "System dynamics · Narrative Policy Framework · network theory · Monte Carlo",
+      "status": "live",
+      "tags": "Interactive model, Theory",
+      "contributor": "Bilel Abboudi",
+      "page": "/tools/cpaf"
     },
     {
       "name": "Before You Sign",
+      "need": "I am about to hire consultants",
       "question": "Should we buy this advice, and will we be stronger afterwards?",
       "theory": "Absorptive capacity · policy capacity · public value",
       "status": "live",
-      "tags": "Practice, Managers",
+      "tags": "Templates, For managers",
       "contributor": "Bilel Abboudi",
-      "open": "/before-you-sign.html",
-      "download": "/downloads/before-you-sign-templates.pdf",
-      "docs": "/downloads/consultocracy-seven-lenses-analysis.pdf"
+      "page": "/tools/before-you-sign"
     },
     {
       "name": "Culture and Development Kit",
+      "need": "I am planning or funding a project",
       "question": "Does a project fit the people it is meant to serve?",
       "theory": "UNESCO Bangkok's CDPL (2005) · directed content analysis · optional: six patterns of project failure",
-      "status": "live",
-      "tags": "Ex-ante, AI prompt kit",
+      "status": "prototype",
+      "tags": "Free kit, For a project document",
       "contributor": "Bilel Abboudi",
-      "open": "/culture.html",
-      "download": "/downloads/culture-development-kit.zip",
-      "docs": "/downloads/culture-development-kit-real-example.pdf"
+      "page": "/tools/culture-kit"
     },
     {
       "name": "Monitoring & assessment",
+      "need": "",
       "question": "Is a policy doing what it set out to?",
       "theory": "Introduced in a forthcoming edition",
       "status": "next",
       "tags": "Monitor & assess",
       "contributor": "",
-      "open": "",
-      "download": "",
-      "docs": ""
+      "page": ""
     }
   ]
 }
