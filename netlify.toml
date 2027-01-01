@@ -80,3 +80,27 @@
   to = "/tools/"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/downloads/cpaf-poc-authoring-prompt.md"
+  to = "/downloads/cpaf-poc-rulebook.pdf"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/downloads/cpaf-poc-start-here.md"
+  to = "/downloads/cpaf-poc-start-here.pdf"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/downloads/cpaf-practice-policies.md"
+  to = "/downloads/cpaf-practice-policies.pdf"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/downloads/cpaf-instrument-builder-prompt.md"
+  to = "/downloads/cpaf-instrument-builder-prompt.pdf"
+  status = 301
+  force = true
