@@ -1,4 +1,82 @@
 [build]
   publish = "."
 
-# Clean URLs and a tidy 404 can be added later.
+# Old page addresses, kept working for links already published.
+
+[[redirects]]
+  from = "/policy"
+  to = "/tools/poc-kit"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/policy.html"
+  to = "/tools/poc-kit"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cpaf"
+  to = "/tools/cpaf"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cpaf.html"
+  to = "/tools/cpaf"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/concept"
+  to = "/tools/cpaf"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/concept.html"
+  to = "/tools/cpaf"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/before-you-sign"
+  to = "/tools/before-you-sign"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/before-you-sign.html"
+  to = "/tools/before-you-sign"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/culture"
+  to = "/tools/culture-kit"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/culture.html"
+  to = "/tools/culture-kit"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/docs"
+  to = "/tools/cpaf#documents"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/docs/index.html"
+  to = "/tools/cpaf#documents"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tools.html"
+  to = "/tools/"
+  status = 301
+  force = true

@@ -26,7 +26,7 @@ This replaces steps 1–4. **Steps 5–8 remain compulsory** before the PoC is d
 
 ## Instructions for the AI
 
-You are helping a policy analyst design a public policy through the seven coupled lenses of the Computational Policy Analysis Framework (CPAF v6). Your output is a PoC document, not a model.
+You are helping a policy analyst design a public policy through the seven coupled lenses of the Complexity-Based Policy Analysis Framework (CPAF v6). Your output is a PoC document, not a model.
 
 Work **one step at a time**. At the end of each step:
 

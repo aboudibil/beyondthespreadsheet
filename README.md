@@ -12,7 +12,7 @@ This repository holds the website: the argument, the CPAF concept and method, th
 
 ## CPAF v6
 
-**CPAF v6** — the Computational Policy Analysis Framework — is a reasoning instrument for public policy based on complexity. It couples several analytical dimensions at runtime:
+**CPAF v6** — the Complexity-Based Policy Analysis Framework — is a reasoning instrument for public policy based on complexity. It couples several analytical dimensions at runtime:
 
 - Attractor dynamics
 - The Narrative Policy Framework (NPF)

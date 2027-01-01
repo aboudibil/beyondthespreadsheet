@@ -21,12 +21,11 @@ collections:
               - {label: "Name", name: "name", widget: "string"}
               - {label: "The public question it answers", name: "question", widget: "string"}
               - {label: "Theory (named, published)", name: "theory", widget: "string", required: false}
-              - {label: "Status", name: "status", widget: "select", options: ["live","next","planned"], default: "planned"}
+              - {label: "Status", name: "status", widget: "select", options: ["live","prototype","next","planned"], default: "planned"}
               - {label: "Tags (comma-separated)", name: "tags", widget: "string", required: false}
               - {label: "Contributor", name: "contributor", widget: "string", required: false}
-              - {label: "Open URL", name: "open", widget: "string", required: false}
-              - {label: "Download URL", name: "download", widget: "string", required: false}
-              - {label: "Docs URL", name: "docs", widget: "string", required: false}
+              - {label: "Visitor's situation (home page guide)", name: "need", widget: "string", required: false}
+              - {label: "Tool page address, e.g. /tools/poc-kit", name: "page", widget: "string", required: false}
   - name: "settings"
     label: "Site settings"
     files:
