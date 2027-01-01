@@ -97,3 +97,4 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold2);outline-offs
 section[id],[id="downloads"]{scroll-margin-top:66px}
 footer p a{color:var(--gold2);border-bottom:1px solid var(--line)}
 @media(max-width:760px){.needs{grid-template-columns:1fr}.glance .row{grid-template-columns:1fr;gap:3px}section{padding:46px 0}}
+.figure img{height:auto}
