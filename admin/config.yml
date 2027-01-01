@@ -55,4 +55,6 @@ collections:
               - {label: "Theory (named, published)", name: "theory", widget: "string", required: false}
               - {label: "PoC document URL (to read online)", name: "document", widget: "string", required: false}
               - {label: "Download URL", name: "download", widget: "string", required: false}
+              - {label: "Label on the card (empty = Published)", name: "status", widget: "string", required: false}
+              - {label: "Label colour (empty = standard; st-next = unfinished)", name: "statusClass", widget: "string", required: false}
               - {label: "Show on site", name: "published", widget: "boolean", default: false}

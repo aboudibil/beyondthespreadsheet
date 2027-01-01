@@ -115,5 +115,6 @@ footer p a{color:var(--gold2);border-bottom:1px solid var(--line)}
 .art{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:28px 0;border-top:1px solid var(--hair)}.art:first-child{border-top:0}.an{font-family:var(--mono);color:var(--gold2);font-size:15px}.an small{display:block;color:var(--muted);font-size:12.5px;margin-top:6px}.art h3{font-size:29px;line-height:1.15;margin-bottom:8px}.art p{font-size:20px;line-height:1.45;color:var(--sub);max-width:780px}.art .cardcta{margin-top:14px}
 .files{margin-top:16px}.flab+.files{margin-top:0}
 [id^="part-"],#message,#checks,#files{scroll-margin-top:76px}
+.sent{border:1px solid var(--gold);border-radius:14px;padding:24px 26px;margin-top:22px;max-width:760px}.sent h3{font-size:28px;line-height:1.15;margin-bottom:8px}.sent p{font-size:19px;line-height:1.45;color:var(--sub)}.sent .cta{margin-top:18px}.sent .btn{background:none;cursor:pointer}.ferr{margin-top:14px;max-width:700px;font-size:18px;line-height:1.4;color:var(--gold2)}.ferr a{border-bottom:1px solid var(--line)}button[disabled]{opacity:.6;cursor:default}form[hidden]{display:none}
 @media(max-width:760px){.files{grid-template-columns:1fr}.ustep{grid-template-columns:1fr;gap:10px}.q{grid-template-columns:1fr}.q legend{float:none}.art{grid-template-columns:1fr;gap:8px}}
 .figure img{height:auto}

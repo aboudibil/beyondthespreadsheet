@@ -68,7 +68,7 @@ loadPocs();
   async function copy(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){
     const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();let k=false;try{k=document.execCommand('copy');}catch(x){}a.remove();return k;}}
   const pol=document.getElementById('pol'),prac=document.getElementById('prac'),hint=document.getElementById('polhint');
-  document.querySelectorAll('.promptbox').forEach(p=>{
+  document.querySelectorAll('.promptbox:not(.nocopy)').forEach(p=>{
     let t=p.querySelector('.ptext');
     if(!t){t=document.createElement('div');t.className='ptext';[...p.childNodes].filter(n=>!(n.classList&&n.classList.contains('plabel'))).forEach(n=>t.appendChild(n));p.appendChild(t);}
     const b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Copy';p.appendChild(b);
@@ -88,3 +88,25 @@ loadPocs();
     if(!t.length){r.innerHTML='<b>Proceed.</b> The quick screen is enough for a light engagement. Record it with the business case. For a large, long or repeated engagement, use the full templates anyway.';return;}
     r.innerHTML='<b>Pause before you sign.</b> Start with '+(t.length>1?'templates ':'template ')+t.join(', ')+', then complete the others your organisation\'s thresholds require. <a href="#downloads">See the templates</a>'+(c.length<8?' ('+(8-c.length)+' left to answer)':'');});}
 })();
+// Forms: send without leaving the page, thank the visitor, empty the boxes.
+// If Formspree asks for its own check, the form is sent the ordinary way instead.
+document.querySelectorAll('form[data-contribute]').forEach(f=>{
+  const btn=f.querySelector('button[type=submit]'),label=btn.textContent,pol=!!f.querySelector('[name=policy]');
+  const box=document.createElement('div');box.className='sent';box.hidden=true;box.tabIndex=-1;box.setAttribute('role','status');
+  box.innerHTML='<h3>Thank you. Your message has been sent.</h3><p>'+(pol?'The strongest suggestions may become a future edition, written up as a proof of concept.':'Each tool is reviewed against the bar. Strong ones get a guest edition.')+'</p><div class="cta"><button type="button" class="btn ghost">Send another</button></div>';
+  const err=document.createElement('p');err.className='ferr';err.hidden=true;err.setAttribute('role','alert');
+  err.innerHTML='Your message could not be sent. Your text is still here: please check your connection and try again, or write to <a href="mailto:hello@beyondthespreadsheet.org">hello@beyondthespreadsheet.org</a>.';
+  f.after(box);f.append(err);
+  box.querySelector('button').addEventListener('click',()=>{box.hidden=true;f.hidden=false;f.querySelector('input:not([type=hidden])').focus();});
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();if(btn.disabled)return;err.hidden=true;btn.disabled=true;btn.textContent='Sending…';
+    try{
+      const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+      if(r.ok){f.reset();f.hidden=true;box.hidden=false;box.focus({preventScroll:true});box.scrollIntoView({block:'center'});
+        if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'form sent: '+(pol?'policy':'tool'),event:true});}
+      else if(r.status<500){f.submit();return;}
+      else err.hidden=false;
+    }catch(x){err.hidden=false;}
+    btn.disabled=false;btn.textContent=label;
+  });
+});
