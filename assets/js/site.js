@@ -91,9 +91,9 @@ loadPocs();
 // Forms: send without leaving the page, thank the visitor, empty the boxes.
 // If Formspree asks for its own check, the form is sent the ordinary way instead.
 document.querySelectorAll('form[data-contribute]').forEach(f=>{
-  const btn=f.querySelector('button[type=submit]'),label=btn.textContent,pol=!!f.querySelector('[name=policy]'),course=f.dataset.kind==='course';
+  const btn=f.querySelector('button[type=submit]'),label=btn.textContent,pol=!!f.querySelector('[name=policy]');
   const box=document.createElement('div');box.className='sent';box.hidden=true;box.tabIndex=-1;box.setAttribute('role','status');
-  box.innerHTML='<h3>Thank you. Your message has been sent.</h3><p>'+(course?'Your feedback helps improve the course.':pol?'The strongest suggestions may become a future edition, written up as a proof of concept.':'Each tool is reviewed against the bar. Strong ones get a guest edition.')+'</p><div class="cta"><button type="button" class="btn ghost">Send another</button></div>';
+  box.innerHTML='<h3>Thank you. Your message has been sent.</h3><p>'+(pol?'The strongest suggestions may become a future edition, written up as a proof of concept.':'Each tool is reviewed against the bar. Strong ones get a guest edition.')+'</p><div class="cta"><button type="button" class="btn ghost">Send another</button></div>';
   const err=document.createElement('p');err.className='ferr';err.hidden=true;err.setAttribute('role','alert');
   err.innerHTML='Your message could not be sent. Your text is still here: please check your connection and try again, or write to <a href="mailto:hello@beyondthespreadsheet.org">hello@beyondthespreadsheet.org</a>.';
   f.after(box);f.append(err);
@@ -103,7 +103,7 @@ document.querySelectorAll('form[data-contribute]').forEach(f=>{
     try{
       const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
       if(r.ok){f.reset();f.hidden=true;box.hidden=false;box.focus({preventScroll:true});box.scrollIntoView({block:'center'});
-        if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'form sent: '+(course?'course':pol?'policy':'tool'),event:true});}
+        if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'form sent: '+(pol?'policy':'tool'),event:true});}
       else if(r.status<500){f.submit();return;}
       else err.hidden=false;
     }catch(x){err.hidden=false;}
